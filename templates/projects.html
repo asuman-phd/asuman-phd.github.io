@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block main %}
+<header class="page-head">
+  <p class="label">Sheet 03 · Projects</p>
+  <h1>Project sheets</h1>
+  <p class="lede">{{ projects|length }} projects from 2014 to now. Every sheet carries the same marginal notes: the question, the data, the method, the tools, and my role. Use the legend to find the work behind a skill.</p>
+</header>
+<section class="section sheets" aria-label="Projects">
+  <div class="sheets__grid">
+    {% include "_legend.html" %}
+    <div class="cards">
+      {% for p in projects %}{% include "_card.html" %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

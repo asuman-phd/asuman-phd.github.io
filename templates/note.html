@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block main %}
+<article class="note">
+  <header class="page-head">
+    <p class="label">Field note · <span class="mono">{{ month(n.date) }}</span>{% if n.status == "draft" %} · draft{% endif %}</p>
+    <h1>{{ n.title }}</h1>
+    <p class="lede">{{ n.summary }}</p>
+  </header>
+  <div class="prose prose--note">{{ n.body|md }}</div>
+  <p class="more"><a href="/notes/">All field notes →</a></p>
+</article>
+{% endblock %}

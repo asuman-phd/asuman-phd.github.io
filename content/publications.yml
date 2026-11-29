@@ -1,0 +1,86 @@
+# Checked against Crossref, ORCID (0000-0002-2590-8061) and Google Scholar, 29 November 2026.
+# me: how your name appears in the author list (it is set in bold).
+
+me: "Suman, A."
+
+groups:
+  - key: articles
+    label: Journal articles
+    items:
+      - authors: ["Suman, A.", "Mukhopadhyay, A.", "Joshi, P. K."]
+        year: 2026
+        title: "From ecological foundations to nature-based solutions: a semantic-temporal scientometric analysis of urban expansion and green space research"
+        venue: "*Journal of Environmental Management*, 414, 130397"
+        doi: 10.1016/j.jenvman.2026.130397
+        open_access: true
+        project: scientometric-review
+      - authors: ["Roy, S.", "Suman, A.", "Ray, S.", "Saikia, S. K."]
+        year: 2022
+        title: "Use of species distribution models to study habitat suitability for sustainable management and conservation in the Indian subcontinent: a decade's retrospective"
+        venue: "*Frontiers in Sustainable Resource Management*, 1, 1031646"
+        doi: 10.3389/fsrma.2022.1031646
+        open_access: true
+        project: sdm-review
+
+  - key: chapters
+    label: Book chapters
+    items:
+      - authors: ["Joshi, P. K.", "Singh, V.", "Suman, A.", "Pandey, D. N."]
+        year: 2026
+        title: "Geospatial database for long-term changes in climate and biophysical variables in Ladakh"
+        venue: "In *The Geo-environment, People and Development of Ladakh* (Advances in Asian Human-Environmental Research), pp. 183–218. Springer, Cham. Online 27 September 2026"
+        doi: 10.1007/978-3-032-20489-9_7
+        project: ladakh-geodatabase
+      - authors: ["Nahid, S.", "Singh, V.", "Suman, A.", "Mahato, S."]
+        year: 2026
+        title: "Morphological patterns of competing urban green spaces in megacity: a case of Delhi"
+        venue: "In P. K. Joshi, S. Mahato and A. Shkaruba (eds), *Geospatial Science for Urban Ecosystems: Insights from India and Beyond* (The Urban Book Series), pp. 339–357. Springer, Cham"
+        doi: 10.1007/978-3-032-07155-2_14
+        project: delhi-green-morphology
+
+  - key: preparation
+    label: In preparation
+    items:
+      - authors: ["Suman, A."]
+        year: ""
+        title: "Urban expansion of every urban place in India, 2001–2021"
+        venue: "Journal article and PhD thesis chapter, in preparation"
+        project: urban-expansion-india
+      - authors: ["Suman, A."]
+        year: ""
+        title: "Greenspace coverage, availability, exposure and inequality across India's urban agglomerations"
+        venue: "Journal articles and PhD thesis chapter, in preparation"
+        project: greenspace-india
+
+  - key: reports
+    label: Reports and dissertation
+    items:
+      - authors: ["Suman, A."]
+        year: 2018
+        title: "RuPay Kisan Credit Card: how to increase its usability amongst farmers"
+        venue: "Report to the National Bank for Agriculture and Rural Development (NABARD), Mumbai"
+        project: nabard-kcc
+      - authors: ["Suman, A."]
+        year: 2018
+        title: "An analysis of conservation perception, attitudes and opinion of the domestic visitors of Nalanda Mahavihara"
+        venue: "Master's dissertation, Nalanda University"
+        project: nalanda-valuation
+      - authors: ["Suman, A."]
+        year: 2017
+        title: "Analysis of the futuristic scenarios for the Paris Climate Agreement in various socioeconomic pathways using the Global Change Assessment Model"
+        venue: "Unpublished report, School of Ecology and Environment Studies, Nalanda University"
+        project: gcam-paris
+
+  - key: talks
+    label: Presentations
+    items:
+      - authors: ["Suman, A."]
+        year: 2014
+        title: "Community participation: practices and issues"
+        venue: "National Seminar on the Role of Community Radios as a Medium of Rural Development Information, NIRD&PR, Hyderabad, 20–21 October 2014"
+        project: community-radio
+      - authors: ["Suman, A."]
+        year: 2016
+        title: "Innovating for village transformation: an exploration of the Hiware Bazar model of rural development (poster; best poster award)"
+        venue: "Research Display, University of Delhi convocation, 19 November 2016"
+        project: hiware-bazar

@@ -1,0 +1,199 @@
+# One source for the web CV, the Academic CV and the Professional resume.
+# audience: [academic, professional] (default: both). Dates: YYYY-MM or YYYY; end "present".
+
+summary:
+  academic: >-
+    Doctoral researcher in environmental sciences measuring urban expansion and greenspace
+    for every urban place in India, 2001–2021, with satellite and census data on one national
+    equal-area grid. Earlier: assistant professor, government policy research, and survey analytics.
+  professional: >-
+    Geospatial data scientist and policy researcher with experience in national-scale satellite
+    analysis, survey and programme analytics, government policy work and university teaching.
+    I build analyses that are auditable from raw data to the final number.
+
+positions:
+  - id: jnu
+    org: Jawaharlal Nehru University
+    unit: School of Environmental Sciences
+    place: New Delhi
+    role: Doctoral researcher
+    detail: "UGC Senior Research Fellow from February 2025; Junior Research Fellow, February 2023 – January 2025"
+    start: 2023-02
+    end: present
+    bullets:
+      - "Measuring impervious-surface growth from 2001 to 2021 for every urban place in India, including census towns with no municipal body, from 30 m satellite records and the Census of India (Google Earth Engine, Python)."
+      - text: "Linking satellite-mapped land to census towns and their population, with every data correction recorded with its evidence."
+        audience: [academic]
+      - "Measuring greenspace coverage, availability, residents' exposure and its inequality across India's urban places, and their seasonality."
+      - "Building auditable analysis pipelines: tests specified before their results, and every reported number traced to the script that produced it."
+      - text: "Benchmarked large language models and transformer sentence embeddings for screening and synthesising the urban research literature."
+      - text: "Evaluated global sustainability frameworks, including the SDGs and the New Urban Agenda, for indicators of urban ecological futures and climate resilience."
+        audience: [academic]
+
+  - id: designboxed
+    org: Designboxed Creatives
+    place: Bengaluru
+    role: Senior Data and Research Analyst (Team Lead)
+    start: 2021-12
+    end: 2023-02
+    bullets:
+      - "Led a team analysing opinion- and exit-poll data for the 2022 assembly elections in five states (Uttar Pradesh, Punjab, Uttarakhand, Manipur and Goa; 690 constituencies)."
+      - "Led constituency reports for all 224 Karnataka assembly constituencies from call-centre, ground and stringer-network surveys."
+      - "Built KPI dashboards for ground and call-centre survey monitoring, used by teams across the organisation."
+      - "Analysed past election data from state to polling-booth level; made maps from state to village and polling-booth scale for field planning."
+      - "Supported state-level data consolidation and beneficiary mapping for government schemes (including Rajasthan and Maharashtra), public-perception surveys and the set-up of e-governance tools such as a grievance-redressal chatbot."
+
+  - id: du
+    org: University of Delhi, Delhi School of Journalism
+    place: New Delhi
+    role: Assistant Professor (Environmental Studies and Disaster Management)
+    start: 2019-09
+    end: 2021-12
+    bullets:
+      - "Taught Basic Mathematical Statistics, Environmental Studies, Research Methodology, and Disaster Management and Communication."
+      - "Supervised five master's dissertations."
+      - text: "Member of the Financial Assistance, Syllabus Revision and Question Paper Moderation committees, and of the Digital Content Committee (2019–20)."
+        audience: [academic]
+
+  - id: igdtuw
+    org: Indira Gandhi Delhi Technical University for Women
+    place: New Delhi
+    role: Visiting Faculty
+    start: 2020-08
+    end: 2021-12
+    bullets: []
+
+  - id: mygov
+    org: MyGov, Ministry of Electronics and IT, Government of India
+    place: New Delhi
+    role: Young Executive (Research and Content)
+    start: 2018-12
+    end: 2019-08
+    bullets:
+      - "Researched and wrote policy briefs on agendas of national significance for government review."
+      - "Planned and coordinated the Self for Society digital-literacy awareness campaign and its survey."
+      - "Single point of contact for Pariksha Pe Charcha 2.0 (29 January 2019), the Prime Minister's national interaction with students."
+      - "Reviewed the Transforming India portal: bug-finding, content analysis and a restructuring report."
+
+  - id: independent
+    org: Independent researcher
+    place: India
+    role: Researcher
+    start: 2018-06
+    end: 2018-12
+    bullets: []
+    audience: [academic]
+
+  - id: nalanda
+    org: Nalanda University
+    place: Rajgir, Bihar
+    role: Coordinator, Work-Study Programme
+    start: 2016-08
+    end: 2018-05
+    bullets:
+      - "Managed the student master database; built automated templates for grade calculation and grade sheets."
+      - text: "Coordinated between the Office of Student Affairs and students; designed brochures, newsletters, HTML mailers and forms."
+        audience: [academic]
+      - text: "Coordinated the restructuring of the School of Ecology and Environment Studies web pages; initiated the Ganga-Mekong Common Archival Resource Centre in the University Library."
+        audience: [academic]
+
+  - id: nabard
+    org: National Bank for Agriculture and Rural Development (NABARD)
+    place: Bihar
+    role: Summer Intern (Summer Internship Scheme)
+    start: 2017-05
+    end: 2017-07
+    bullets:
+      - "The only intern from Bihar: designed and ran a field study of RuPay Kisan Credit Card awareness, reach and hurdles among farmers, from literature review and sampling design to field data, analysis and recommendations."
+
+  - id: ducr
+    org: Delhi University Community Radio
+    audience: [academic]
+    place: New Delhi
+    role: Core committee member (administration, website and internet radio)
+    start: 2014-04
+    end: 2016-04
+    bullets:
+      - text: "Managed the office and correspondence with the Ministry of Information and Broadcasting, embassies and agencies; wrote proposals and annual reports."
+        audience: [academic]
+      - "Ran the website and internet-radio streaming; presented daily, weekly and special programmes."
+      - "Designed and taught a course on radio-station management and internet radio for University of Delhi students."
+
+  - id: internships
+    org: "NTPC (2015); IIM Ahmedabad (2014–15); DU Computer Centre (2014); CSEC, University of Delhi (2016)"
+    place: ""
+    role: Earlier internships
+    start: 2014-09
+    end: 2016-07
+    bullets:
+      - "NTPC: analysed the market share of NVVN, NTPC's power-trading subsidiary, and its competitors from trading data."
+      - "IIM Ahmedabad: after the Winter School on Public Policy and Social Change, wrote a project report on the Right to Education."
+      - "DU Computer Centre: developed two websites, including the DU Community Radio site."
+      - "Centre for Science Education and Communication, University of Delhi: summer trainee in innovation and entrepreneurship."
+    audience: [academic]
+
+education:
+  - degree: "PhD, Environmental Sciences"
+    org: Jawaharlal Nehru University, School of Environmental Sciences
+    start: 2023
+    end: present
+    note: "Supervisor: Prof. P. K. Joshi. Thesis aim: to understand the recent urban expansion processes and greenspace dynamics in Indian cities."
+  - degree: "Master's, Ecology and Environment Studies (environmental economics)"
+    org: Nalanda University, School of Ecology and Environment Studies
+    start: 2016
+    end: 2018
+    note: "CGPA 8.00. Dissertation: conservation perceptions and willingness to pay of visitors to Nalanda Mahavihara."
+  - degree: "B.A. (Honours), Humanities and Social Sciences, with Mathematics and Journalism"
+    org: Cluster Innovation Centre, University of Delhi
+    start: 2013
+    end: 2016
+    note: "74.07%."
+
+awards:
+  - {year: "2023–", text: "UGC Junior and Senior Research Fellowship (JRF 2023–25, SRF from 2025)"}
+  - {year: "", text: "UGC NET-JRF, Environmental Sciences"}
+  - {year: "2016", text: "Best Poster, Research Display, University of Delhi convocation (19 November 2016): Innovating for Village Transformation, the Hiware Bazar model of rural development"}
+
+schools:
+  - {year: "2024", text: "IGCS Winter School, Regenerative Urban Futures: Integrated Spatial Planning for Resilience"}
+  - {year: "2023", text: "ENGAGE! Summer School, Engaging Science for Resilient and Liveable Cities"}
+  - {year: "2021", text: "NASA ARSET: Population Grids and their Integration with Remote Sensing Data for Sustainable Development and Disaster Management"}
+  - {year: "2021", text: "NASA ARSET: Satellite Observations and Tools for Fire Risk, Detection, and Analysis"}
+  - {year: "2021", text: "NASA ARSET: Mapping and Monitoring Lakes and Reservoirs with Satellite Observations"}
+  - {year: "2020", text: "NASA ARSET: Using Earth Observations to Monitor Water Budgets for River Basin Management"}
+  - {year: "2020", text: "Esri: Spatial Data Science, The New Frontier in Analytics (ArcGIS Pro)"}
+  - {year: "2020", text: "Esri: Cartography (ArcGIS Pro)"}
+  - {year: "2020", text: "UGC-HRDC (CPDHE): Workshop on Research Methodology"}
+  - {year: "2019", text: "DST NRDMS: Refresher Course in Geospatial Technologies (grade A)"}
+  - {year: "2015", text: "SPSS, Delhi University Computer Centre"}
+  - {year: "2014", text: "IIM Ahmedabad: Winter School on Public Policy and Social Change"}
+
+teaching:
+  courses:
+    - {title: Basic Mathematical Statistics,               org: "Delhi School of Journalism, University of Delhi", years: "2019–2021"}
+    - {title: Environmental Studies,                       org: "Delhi School of Journalism, University of Delhi", years: "2019–2021"}
+    - {title: Research Methodology,                        org: "Delhi School of Journalism, University of Delhi", years: "2019–2021"}
+    - {title: Disaster Management and Communication,       org: "Delhi School of Journalism, University of Delhi", years: "2019–2021"}
+    - {title: Visiting faculty,                            org: "Indira Gandhi Delhi Technical University for Women", years: "2020–2021"}
+    - {title: Radio-station management and internet radio, org: "Delhi University Community Radio (course for DU students)", years: "2014–2016"}
+  supervision: "Supervised five master's dissertations (Delhi School of Journalism, 2019–2021), guiding their research design and data analysis."
+  service:
+    - "Financial Assistance, Syllabus Revision and Question Paper Moderation committees, Delhi School of Journalism"
+    - "Digital Content Committee, Delhi School of Journalism (2019–20)"
+    - "Career Resource Cell, Nalanda University (2016–18)"
+
+languages:
+  - {name: Maithili, level: native}
+  - {name: Hindi,    level: full professional}
+  - {name: English,  level: full professional}
+  - {name: Odia,     level: elementary}
+
+tools:
+  - {group: Geospatial,  items: "Google Earth Engine (Python API), QGIS, ArcGIS Pro, geopandas"}
+  - {group: Analysis,    items: "Python (pandas, NumPy), R, SPSS"}
+  - {group: Dashboards,  items: "Power BI, Looker Studio, Google Sheets, AppSheet, Google Forms"}
+  - {group: Workflow,    items: "Git, conda, Markdown, Microsoft Office"}
+
+training_line: "NASA ARSET, four courses in Earth observation (2020–21); Esri, Spatial Data Science and Cartography (2020); IGCS Winter School on Regenerative Urban Futures (2024); ENGAGE! Summer School on Resilient and Liveable Cities (2023)."
+
+online_courses: "Google AI Essentials; What is Data Science?; Responsive Website Basics (HTML, CSS, JavaScript); Economics 1; Principles of Valuation"

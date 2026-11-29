@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block main %}
+<header class="page-head">
+  <p class="label">Sheet 02 · Work</p>
+  <h1>Work with me</h1>
+  <p class="lede">{{ work.lede }}</p>
+  {% include "_viewas.html" %}
+</header>
+
+<section class="section" aria-labelledby="cap-title">
+  <header class="section-head">
+    <p class="label">What I bring</p>
+    <h2 id="cap-title">Five things I do well</h2>
+  </header>
+  <div class="capabilities">
+  {% for c in work.capabilities %}
+    <article class="capability">
+      <svg class="capability__sym" aria-hidden="true"><use href="#sym-{{ c.skill }}"/></svg>
+      <h3>{{ c.title }}</h3>
+      <p>{{ c.text }}</p>
+      <p class="capability__evidence"><span class="label">Evidence</span>
+        {% for slug in c.evidence %}<a href="/projects/{{ slug }}/">{{ by_slug[slug].title }}</a>{% if not loop.last %} · {% endif %}{% endfor %}
+        {% if c.link %}{% if c.evidence %} · {% endif %}<a href="{{ c.link.href }}">{{ c.link.label }}</a>{% endif %}
+      </p>
+    </article>
+  {% endfor %}
+  </div>
+</section>
+
+<section class="section split split--wide" aria-labelledby="exp-title">
+  <div>
+    <header class="section-head">
+      <p class="label">Itinerary</p>
+      <h2 id="exp-title">Experience</h2>
+    </header>
+    <ol class="timeline">
+    {% for r in cv.positions if "professional" in (r.audience or ["academic", "professional"]) %}
+      <li>
+        <p class="timeline__when mono">{{ span(r.start, r.end) }}</p>
+        <h3>{{ r.role }}</h3>
+        <p class="timeline__org">{{ r.org }}{% if r.place %} · {{ r.place }}{% endif %}</p>
+        {% set first = r.bullets[0] if r.bullets else none %}
+        {% if first %}<p>{{ first.text if first is mapping else first }}</p>{% endif %}
+      </li>
+    {% endfor %}
+    </ol>
+  </div>
+  <aside class="factbox">
+    <p class="label">Open to</p>
+    <p>{{ work.open_to }}</p>
+    <p><a class="button" href="/assets/cv/Ashish_Suman_Resume.pdf">Résumé (PDF)</a></p>
+    <p class="label">Tools</p>
+    <dl class="kv">{% for t in cv.tools %}<div><dt>{{ t.group }}</dt><dd>{{ t["items"] }}</dd></div>{% endfor %}</dl>
+    <p class="label">Languages</p>
+    <ul class="plainlist">{% for l in cv.languages %}<li>{{ l.name }} <span class="muted">({{ l.level }})</span></li>{% endfor %}</ul>
+    <p class="label">Contact</p>
+    <p><a href="{{ mailto }}">{{ email_html }}</a></p>
+  </aside>
+</section>
+{% endblock %}

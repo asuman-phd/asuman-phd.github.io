@@ -1,0 +1,34 @@
+lede: >-
+  I turn satellite, census and survey data into evidence that public organisations can act
+  on, at the scale of a district, a state or every town in India. I have done this inside
+  government, for a development bank, in a fast-moving analytics team, in the classroom
+  and in a PhD.
+
+capabilities:
+  - title: National-scale geospatial analysis
+    skill: rs
+    text: "Satellite imagery turned into indicators for every town, district or state: impervious surface, land cover, greenspace and change over time. Google Earth Engine, Python, R, QGIS, ArcGIS Pro."
+    evidence: [urban-expansion-india, greenspace-india, ladakh-geodatabase]
+  - title: Survey and programme analytics
+    skill: dash
+    text: "Survey design, sampling and field coordination; KPI dashboards that connect field teams to decision makers; maps from state to polling-booth scale."
+    evidence: [survey-analytics, nabard-kcc, mygov]
+  - title: Policy research and writing
+    skill: policy
+    text: "Policy briefs, field reports and reviews tied to the SDGs and the New Urban Agenda, written for government readers."
+    evidence: [mygov, nabard-kcc, scientometric-review]
+  - title: Auditable analysis
+    skill: repro
+    text: "Pipelines in which raw data are never edited, every correction carries its evidence and every reported number is traced to its source and re-computed before release."
+    evidence: [urban-expansion-india]
+    link: {label: How I work, href: /approach/}
+  - title: Training and capacity building
+    skill: teach
+    text: "Four university courses taught, five master's dissertations supervised, and hands-on training in radio, web and data tools."
+    evidence: [community-radio]
+    link: {label: Teaching, href: /teaching/}
+
+open_to: >-
+  Postdoctoral and research positions, and research or geospatial-analytics roles in think
+  tanks, multilateral organisations and government programmes, from 2027. Also short
+  collaborations and training workshops.

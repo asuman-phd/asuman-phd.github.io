@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block main %}
+<header class="page-head">
+  <p class="label">Sheet 05 · Teaching</p>
+  <h1>Teaching and mentoring</h1>
+  <p class="lede">Two years as an assistant professor at the University of Delhi, visiting faculty at IGDTUW, and earlier a course I designed for students running a community radio station.</p>
+</header>
+<section class="section split split--wide">
+  <div>
+    <h2 class="group-title">Courses</h2>
+    <ul class="courses">
+    {% for c in cv.teaching.courses %}
+      <li><span class="mono">{{ c.years }}</span><strong>{{ c.title }}</strong><span class="muted">{{ c.org }}</span></li>
+    {% endfor %}
+    </ul>
+    <h2 class="group-title">Supervision</h2>
+    <p>{{ cv.teaching.supervision }}</p>
+    <h2 class="group-title">Service</h2>
+    <ul class="plainlist">{% for s in cv.teaching.service %}<li>{{ s }}</li>{% endfor %}</ul>
+  </div>
+  <aside class="factbox">
+    <p class="label">Training received</p>
+    <ul class="plainlist dated">{% for s in cv.schools[:8] %}<li><span class="mono">{{ s.year }}</span>{{ s.text }}</li>{% endfor %}</ul>
+  </aside>
+</section>
+{% endblock %}

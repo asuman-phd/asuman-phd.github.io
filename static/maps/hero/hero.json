@@ -1,0 +1,94 @@
+{
+ "source": "GISA-new (Ren et al. 2025), CC BY 4.0, via GEE community catalog",
+ "crs": "+proj=aea +lat_1=12.5 +lat_2=32.5 +lat_0=22 +lon_0=80 +x_0=0 +y_0=0 +datum=WGS84 +units=m +no_defs",
+ "grid_origin": [
+  -1594950.0,
+  1939860.0
+ ],
+ "cities": {
+  "delhi": {
+   "label": "Delhi",
+   "lat": 28.6,
+   "lon": 77.2,
+   "size_px": 2000,
+   "pixel_m": 30,
+   "upper_left_m": [
+    -301140.0,
+    773730.0
+   ],
+   "png_kb": 599,
+   "share_by_2001": 0.2928,
+   "share_2002_2021": 0.122
+  },
+  "mumbai": {
+   "label": "Mumbai",
+   "lat": 19.09,
+   "lon": 72.94,
+   "size_px": 2000,
+   "pixel_m": 30,
+   "upper_left_m": [
+    -763020.0,
+    -279780.0
+   ],
+   "png_kb": 281,
+   "share_by_2001": 0.1289,
+   "share_2002_2021": 0.0412
+  },
+  "kolkata": {
+   "label": "Kolkata",
+   "lat": 22.6,
+   "lon": 88.4,
+   "size_px": 2000,
+   "pixel_m": 30,
+   "upper_left_m": [
+    820230.0,
+    120960.0
+   ],
+   "png_kb": 468,
+   "share_by_2001": 0.1741,
+   "share_2002_2021": 0.0396
+  },
+  "bengaluru": {
+   "label": "Bengaluru",
+   "lat": 12.97,
+   "lon": 77.6,
+   "size_px": 2000,
+   "pixel_m": 30,
+   "upper_left_m": [
+    -290040.0,
+    -977490.0
+   ],
+   "png_kb": 504,
+   "share_by_2001": 0.086,
+   "share_2002_2021": 0.1044
+  },
+  "hyderabad": {
+   "label": "Hyderabad",
+   "lat": 17.4,
+   "lon": 78.48,
+   "size_px": 2000,
+   "pixel_m": 30,
+   "upper_left_m": [
+    -189750.0,
+    -485340.0
+   ],
+   "png_kb": 442,
+   "share_by_2001": 0.1006,
+   "share_2002_2021": 0.0833
+  },
+  "patna": {
+   "label": "Patna",
+   "lat": 25.6,
+   "lon": 85.13,
+   "size_px": 2000,
+   "pixel_m": 30,
+   "upper_left_m": [
+    478050.0,
+    443280.0
+   ],
+   "png_kb": 183,
+   "share_by_2001": 0.0496,
+   "share_2002_2021": 0.015
+  }
+ }
+}

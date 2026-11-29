@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block main %}
+<header class="page-head">
+  <p class="label">Field notes</p>
+  <h1>Field notes</h1>
+  <p class="lede">Short notes on methods: what I learned the hard way about measuring India from satellite and census data.</p>
+</header>
+<section class="section">
+  <ol class="notes-list">
+  {% for n in notes %}
+    <li>
+      <p class="mono small">{{ month(n.date) }}{% if n.status == "draft" %} · DRAFT{% endif %}</p>
+      <h2><a href="/notes/{{ n.slug }}/">{{ n.title }}</a></h2>
+      <p>{{ n.summary }}</p>
+    </li>
+  {% endfor %}
+  </ol>
+</section>
+{% endblock %}

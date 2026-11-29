@@ -1,0 +1,19 @@
+<aside class="legend" aria-labelledby="legend-title">
+  <h2 class="label" id="legend-title">Legend · skills</h2>
+  <p class="legend__hint js-only">Select a symbol to light up the work that used it.</p>
+  <ul class="legend__list">
+  {% for key, label in skills.items() %}
+    <li><button type="button" class="legend__item" data-skill="{{ key }}" aria-pressed="false">
+      <svg aria-hidden="true"><use href="#sym-{{ key }}"/></svg><span class="legend__label">{{ label }}</span><span class="legend__count mono" aria-label="{{ skill_counts[key] }} projects">{{ skill_counts[key] }}</span>
+    </button></li>
+  {% endfor %}
+  </ul>
+  <p class="legend__status mono small" aria-live="polite"></p>
+  <button type="button" class="legend__clear js-only" hidden>Show all</button>
+  <h2 class="label legend__threads-title">Colour · thread</h2>
+  <ul class="legend__threads">
+  {% for key, t in threads.items() %}
+    <li class="thread-{{ key }}"><span class="thread-swatch" aria-hidden="true"></span>{{ t.label }}</li>
+  {% endfor %}
+  </ul>
+</aside>

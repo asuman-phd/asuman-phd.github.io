@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if path == "/" %}{{ site.name }} · {{ site.role_line }}{% else %}{{ page_title }} · {{ site.name }}{% endif %}</title>
+<meta name="description" content="{{ description }}">
+<meta name="author" content="{{ site.name }}">
+<link rel="canonical" href="{{ site.url }}{{ path }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:title" content="{% if path == '/' %}{{ site.name }}{% else %}{{ page_title }} · {{ site.name }}{% endif %}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ site.url }}{{ path }}">
+<meta property="og:image" content="{{ site.url }}/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f3ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/source-serif-4-roman.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ asset('css/atlas.css') }}">
+<script>(function(d){d.documentElement.classList.add('js');var t=null,q=location.search.match(/[?&]theme=(light|dark)/);try{t=localStorage.getItem('theme');}catch(e){}if(q)t=q[1];if(t==='light'||t==='dark')d.documentElement.setAttribute('data-theme',t);})(document);</script>
+<script type="application/ld+json">{{ jsonld }}</script>
+{% block head %}{% endblock %}
+</head>
+<body class="{% block bodyclass %}{% endblock %}">
+<a class="skip" href="#main">Skip to content</a>
+{% include "_defs.html" %}
+<header class="masthead">
+  <div class="masthead__inner">
+    <a class="brand" href="/" aria-label="{{ site.name }}, home">
+      <svg class="brand__mark" aria-hidden="true"><use href="#mark"/></svg>
+      <span class="brand__text"><span class="brand__name">{{ site.name }}</span><span class="brand__role">{{ site.role_line }}</span></span>
+    </a>
+    <nav class="sheet-index" aria-label="Main">
+      <ul>
+      {% for item in nav %}
+        <li><a href="{{ item.href }}"{% if path.startswith(item.href) %} aria-current="page"{% endif %}><span class="sheet-index__num">{{ item.num }}</span>{{ item.label }}</a></li>
+      {% endfor %}
+      </ul>
+    </nav>
+    <div class="masthead__tools">
+      <span class="readout" aria-hidden="true" data-default="{{ home_coords }}">{{ home_coords }}</span>
+      <button class="theme-toggle" type="button" aria-label="Switch between light and dark theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13Z" fill="currentColor"/></svg></button>
+    </div>
+  </div>
+  <div class="scalebar" aria-hidden="true"><span class="scalebar__fill"></span></div>
+</header>
+
+<main id="main" class="sheet{% block mainclass %}{% endblock %}" data-nw="{{ home_coords.split(' ')[0] }}" data-se="{{ home_coords.split(' ')[1] }}">
+{% block main %}{% endblock %}
+</main>
+
+<footer class="margin">
+  <div class="margin__grid">
+    <section>
+      <h2 class="label">Contact</h2>
+      <p><a href="{{ mailto }}">{{ email_html }}</a><br>{{ site.location }}</p>
+      <ul class="plainlist">
+      {% for l in site.links %}<li><a href="{{ l.url }}" rel="me noopener">{{ l.label }}</a></li>{% endfor %}
+      </ul>
+    </section>
+    <section>
+      <h2 class="label">Map credits</h2>
+      <p>{{ india.credit }}</p>
+      <p>Impervious surface: GISA-new (Ren, Huang, Yang and Zhou 2025), CC&nbsp;BY&nbsp;4.0.</p>
+    </section>
+    <section>
+      <h2 class="label">Projection</h2>
+      <p>Every map here is drawn in the India Albers equal-area conic (standard parallels 12.5°&nbsp;N and 32.5°&nbsp;N, central meridian 80°&nbsp;E), the projection of my thesis.</p>
+    </section>
+    <section>
+      <h2 class="label">This sheet</h2>
+      <p>Hand-built in plain HTML, CSS and JavaScript by a small Python generator; no tracking, no cookies. <a href="{{ site.github_repo }}">Source</a>.</p>
+      <p class="mono small">Revised {{ built_label }} · © {{ built.year }} {{ site.name }}</p>
+    </section>
+  </div>
+</footer>
+<script src="{{ asset('js/site.js') }}" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

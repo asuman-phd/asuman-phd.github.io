@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% from "_pubs.html" import pub with context %}
+{% block main %}
+<header class="page-head">
+  <p class="label">Sheet 01 · Research</p>
+  <h1>Research</h1>
+  <p class="lede">{{ research.lede }}</p>
+  {% include "_viewas.html" %}
+</header>
+
+<section class="section split split--wide" aria-labelledby="statement-title">
+  <div class="prose">
+    <h2 id="statement-title" class="label">Statement</h2>
+    {{ research.statement|md }}
+  </div>
+  <aside class="factbox">
+    <p class="label">The thesis</p>
+    <p class="factbox__aim"><em>“{{ research.aim }}”</em></p>
+    <dl class="kv">
+      <div><dt>Where</dt><dd>School of Environmental Sciences, Jawaharlal Nehru University, New Delhi</dd></div>
+      {% if site.supervisor %}<div><dt>Supervisor</dt><dd>{{ site.supervisor }}</dd></div>{% endif %}
+      <div><dt>Since</dt><dd>February 2023; UGC Senior Research Fellow from 2025</dd></div>
+      <div><dt>Scale</dt><dd>Every urban place in India, 2001–2021</dd></div>
+    </dl>
+    <p><a class="button" href="/assets/cv/Ashish_Suman_CV_Academic.pdf">Academic CV (PDF)</a></p>
+  </aside>
+</section>
+
+<section class="section" aria-labelledby="obj-title">
+  <header class="section-head">
+    <p class="label">Three objectives</p>
+    <h2 id="obj-title">What the thesis asks</h2>
+  </header>
+  <div class="objectives">
+  {% for o in research.objectives %}
+    <article class="objective thread-{{ o.thread }}">
+      <p class="objective__num mono">Objective {{ o.num }}</p>
+      <h3>{{ o.title }}</h3>
+      <ul class="questions">{% for q in o.questions %}<li>{{ q }}</li>{% endfor %}</ul>
+      <dl class="kv kv--stack">
+        <div><dt>Approach</dt><dd>{{ o.approach }}</dd></div>
+        <div><dt>Status</dt><dd>{{ o.status }}</dd></div>
+      </dl>
+      <p><a href="/projects/{{ o.project }}/">Project sheet →</a></p>
+    </article>
+  {% endfor %}
+  </div>
+</section>
+
+<section class="section split" aria-labelledby="design-title">
+  <div>
+    <header class="section-head">
+      <p class="label">Approach</p>
+      <h2 id="design-title">{{ research.design_title }}</h2>
+    </header>
+    <ul class="ticks">{% for d in research.design %}<li>{{ d|md_inline }}</li>{% endfor %}</ul>
+    <p><a href="/approach/">How I keep every number traceable →</a></p>
+  </div>
+  <aside class="factbox">
+    <p class="label">Fellowships and awards</p>
+    <ul class="plainlist dated">{% for a in cv.awards %}<li><span class="mono">{{ a.year }}</span>{{ a.text }}</li>{% endfor %}</ul>
+  </aside>
+</section>
+
+<section class="section" aria-labelledby="pubs-title">
+  <header class="section-head">
+    <p class="label">Gazetteer</p>
+    <h2 id="pubs-title">Publications</h2>
+  </header>
+  {% for g in pubs.groups %}
+  <h3 class="group-title">{{ g.label }}</h3>
+  <ol class="pubs">{% for item in g["items"] %}{{ pub(item) }}{% endfor %}</ol>
+  {% endfor %}
+</section>
+
+<section class="section" aria-labelledby="schools-title">
+  <header class="section-head">
+    <p class="label">Schools and training</p>
+    <h2 id="schools-title">Where I trained</h2>
+  </header>
+  <ul class="plainlist dated columns">{% for s in cv.schools %}<li><span class="mono">{{ s.year }}</span>{{ s.text }}</li>{% endfor %}</ul>
+</section>
+{% endblock %}

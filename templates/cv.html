@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% from "_pubs.html" import authors with context %}
+{% block bodyclass %}page-cv{% endblock %}
+{% block main %}
+<article class="cv cv--{{ audience }}">
+  <header class="cv__head">
+    <div>
+      <h1>{{ site.name }}</h1>
+      <p class="cv__role">{% if audience == "academic" %}Doctoral researcher, Environmental Sciences, Jawaharlal Nehru University{% else %}Geospatial data scientist · policy and survey analytics{% endif %}</p>
+    </div>
+    <p class="cv__contact">
+      <a href="{{ mailto }}">{{ email_html }}</a><br>
+      <a href="{{ site.url }}">{{ site.url.replace("https://", "") }}</a><br>
+      ORCID <a href="{{ site.links[1].url }}">0000-0002-2590-8061</a><br>
+      {{ site.location }}
+    </p>
+  </header>
+  <p class="screen-only cv__download"><a class="button" href="/assets/cv/{{ 'Ashish_Suman_CV_Academic.pdf' if audience == 'academic' else 'Ashish_Suman_Resume.pdf' }}">Download PDF</a> <a href="/cv/{{ 'professional' if audience == 'academic' else 'academic' }}/">{{ 'Professional résumé' if audience == 'academic' else 'Academic CV' }} instead</a></p>
+
+  <section class="cv__section">
+    <p class="cv__summary">{{ cv.summary[audience] }}</p>
+  </section>
+
+  {% macro education() %}
+  <section class="cv__section">
+    <h2>Education</h2>
+    {% for e in cv.education %}
+    <div class="cv__entry">
+      <p class="cv__when">{{ e.start }}–{{ "present" if e.end == "present" else e.end }}</p>
+      <div><h3>{{ e.degree }}</h3><p class="cv__org">{{ e.org }}</p>{% if audience == "academic" and e.note %}<p class="cv__note">{{ e.note }}</p>{% endif %}</div>
+    </div>
+    {% endfor %}
+  </section>
+  {% endmacro %}
+
+  {% macro positions(title) %}
+  <section class="cv__section">
+    <h2>{{ title }}</h2>
+    {% for r in cv.positions if audience in (r.audience or ["academic", "professional"]) %}
+    <div class="cv__entry">
+      <p class="cv__when">{{ span(r.start, r.end) }}</p>
+      <div>
+        <h3>{{ r.role }}</h3>
+        <p class="cv__org">{{ r.org }}{% if r.place %}, {{ r.place }}{% endif %}</p>
+        {% if r.detail %}<p class="cv__note">{{ r.detail }}</p>{% endif %}
+        {% set bl = [] %}
+        {% for b in r.bullets %}{% set txt = b.text if b is mapping else b %}{% set aud = (b.audience if b is mapping and b.audience else ["academic", "professional"]) %}{% if audience in aud %}{% set _ = bl.append(txt) %}{% endif %}{% endfor %}
+        {% if bl %}<ul>{% for t in bl %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </section>
+  {% endmacro %}
+
+  {% macro publications() %}
+  <section class="cv__section">
+    <h2>{{ "Publications" if audience == "academic" else "Selected publications" }}</h2>
+    {% for g in pubs.groups if audience == "academic" or g.key in ("articles", "chapters") %}
+    <h3 class="cv__sub">{{ g.label }}</h3>
+    <ol class="cv__pubs">{% for item in g["items"] %}<li>{{ authors(item.authors) }}{% if item.year %} ({{ item.year }}){% endif %}. {{ item.title }}. {{ item.venue|md_inline }}.{% if item.doi %} doi:{{ item.doi }}{% endif %}</li>{% endfor %}</ol>
+    {% endfor %}
+  </section>
+  {% endmacro %}
+
+  {% if audience == "academic" %}
+    {{ education() }}
+    {{ positions("Research, teaching and professional positions") }}
+    {{ publications() }}
+    <section class="cv__section">
+      <h2>Teaching</h2>
+      <ul class="cv__list">{% for c in cv.teaching.courses %}<li><span class="cv__inline-when">{{ c.years }}</span>{{ c.title }}, {{ c.org }}</li>{% endfor %}</ul>
+      <p>{{ cv.teaching.supervision }}</p>
+    </section>
+    <section class="cv__section">
+      <h2>Fellowships and awards</h2>
+      <ul class="cv__list">{% for a in cv.awards %}<li>{% if a.year %}<span class="cv__inline-when">{{ a.year }}</span>{% endif %}{{ a.text }}</li>{% endfor %}</ul>
+    </section>
+    <section class="cv__section">
+      <h2>Schools and training</h2>
+      <ul class="cv__list">{% for s in cv.schools %}<li><span class="cv__inline-when">{{ s.year }}</span>{{ s.text }}</li>{% endfor %}</ul>
+    </section>
+    <section class="cv__section">
+      <h2>Service</h2>
+      <ul class="cv__list">{% for s in cv.teaching.service %}<li>{{ s }}</li>{% endfor %}</ul>
+    </section>
+    <section class="cv__section cv__two">
+      <div><h2>Skills</h2><ul class="cv__list">{% for t in cv.tools %}<li><strong>{{ t.group }}:</strong> {{ t["items"] }}</li>{% endfor %}</ul></div>
+      <div><h2>Languages</h2><ul class="cv__list">{% for l in cv.languages %}<li>{{ l.name }} ({{ l.level }})</li>{% endfor %}</ul></div>
+    </section>
+    <section class="cv__section"><h2>Referees</h2><p>Available on request.</p></section>
+  {% else %}
+    <section class="cv__section">
+      <h2>Core skills</h2>
+      <ul class="cv__skills">{% for key, label in skills.items() %}<li>{{ label }}</li>{% endfor %}</ul>
+    </section>
+    {{ positions("Experience") }}
+    {{ education() }}
+    {{ publications() }}
+    <section class="cv__section">
+      <h2>Tools, languages and training</h2>
+      <ul class="cv__list cv__compact">
+        <li><strong>Tools:</strong> {% for t in cv.tools %}{{ t["items"] }}{% if not loop.last %}; {% endif %}{% endfor %}.</li>
+        <li><strong>Languages:</strong> {% for l in cv.languages %}{{ l.name }} ({{ l.level }}){% if not loop.last %}, {% endif %}{% endfor %}.</li>
+        <li><strong>Training:</strong> {{ cv.training_line }}</li>
+      </ul>
+    </section>
+  {% endif %}
+  <p class="cv__foot">{{ site.url.replace("https://", "") }} · revised {{ built_label }}</p>
+</article>
+{% endblock %}

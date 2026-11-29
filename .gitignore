@@ -1,0 +1,10 @@
+# build output and local environments
+_site/
+.venv/
+__pycache__/
+*.pyc
+*.tmp
+
+# never commit private material
+*.docx
+private/

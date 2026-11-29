@@ -1,0 +1,35 @@
+lede: >-
+  A number in a report is only as good as the path that produced it. I build analyses so
+  that anyone can walk that path back, from the sentence to the script to the raw data.
+
+pipeline:
+  - title: Raw data, never edited
+    text: "Every input is stored as downloaded, with its source, access date and checksum. Nothing in it is changed by hand."
+  - title: Corrections with evidence
+    text: "A known defect in a dataset is fixed by a recorded correction with its reason and its evidence, applied when the data are loaded. A correction that stops matching halts the run."
+  - title: Stages that close with a gate
+    text: "Each stage ends with checks that halt on failure and a written report. A stage that fails its gate writes nothing."
+  - title: A claims register
+    text: "Every number that may appear in the text is written once, by the script that computes it, with the set of units it describes."
+  - title: Text traced to the register
+    text: "Every number in the manuscript is checked against the register before each commit. An untraced or withdrawn number fails."
+  - title: Regenerate and compare
+    text: "Before any release the whole analysis is re-run from its inputs and every output is compared with the committed version."
+
+principles:
+  - {title: "Write the test before the result", text: "Robustness checks are specified, with their pass rules, before their values are computed."}
+  - {title: "Name the denominator", text: "A share or a rate always says what it is a share of. Two framings that rank places differently are never blurred into one sentence."}
+  - {title: "Compare like with like", text: "Two quantities are compared only over the same period, the same set of places and the same land."}
+  - {title: "Report what is left out", text: "Every table reports how many places, and how many people, it excludes and why."}
+  - {title: "Weigh evidence in the unit of the result", text: "A check on an area result is computed in area, not in counts of places."}
+  - {title: "An honest gap over a weaker proxy", text: "When a measurement turns out to be infeasible, the gap is reported rather than filled with a proxy that cannot carry the claim."}
+  - {title: "Data quality stated as published", text: "A product's accuracy is cited as its authors report it, and never extended to places it was not tested on."}
+
+tools_note: >-
+  The work runs on Google Earth Engine's Python API, Python (geopandas, NumPy, pandas), R and
+  QGIS, in pinned conda environments, with every script and report under version control in Git.
+
+ai_note: >-
+  I use AI assistants in coding and drafting, under the same checks as everything else: I design
+  each analysis and take each decision, every number is traced and re-computed, and AI assistance
+  is logged and disclosed as journals require.
