@@ -28,7 +28,23 @@ before: >-
   Before the PhD I taught statistics and research methods at the University of Delhi, wrote
   policy briefs at MyGov in the Government of India, and led a survey-analytics team working
   across eight states.
-open_to: "Open to postdoctoral and research positions, and geospatial data-science roles, from 2027."
+status: "Open to postdoctoral, research and geospatial data-science roles from 2027"
+
+# "Tools I use" on the home page (each one is in cv.yml's tools)
+toolbox: [Google Earth Engine, Python, R, QGIS, ArcGIS Pro, Power BI, Looker Studio, Git]
+
+# The contact page. form_key: a Web3Forms access key (README, "Contact form").
+# Left empty, the form opens the visitor's email app with the message filled in.
+contact:
+  form_key: ""
+  intro: "For research collaborations, positions, projects with organisations, or talks. Tell me a little about what you have in mind."
+  cta: "For research collaborations, positions, projects with organisations, or talks and training."
+  topics:
+    - {key: research, label: "Research collaboration", text: "National-scale urban and environmental analysis with satellite and census data."}
+    - {key: position, label: "Postdoc or research position", text: "Postdoctoral and research positions from 2027."}
+    - {key: projects, label: "Project with an organisation", text: "Geospatial and survey analytics, dashboards and policy research."}
+    - {key: talks,    label: "Talk or training", text: "Earth Engine, GIS and research methods, for students and professionals."}
+    - {key: other,    label: "Something else", text: ""}
 
 # The short background list on the home page. `id` is a position or degree in cv.yml,
 # which supplies the dates; `role` and `org` are the short labels shown here.

@@ -3,87 +3,114 @@
 {% block bodyclass %}page-home{% endblock %}
 {% block head %}<link rel="preload" href="{{ hero_cities[0].still }}" as="image">{% endblock %}
 {% block main %}
-<section class="hero">
-  <div class="hero__text">
-    <h1 class="hero__title">{{ site.headline }}</h1>
-    <p class="lede">{{ site.intro }}</p>
-    <p>{{ site.before }}</p>
-    <p class="hero__open">{{ site.open_to }}</p>
-    <p class="hero__actions">
-      <a class="button" href="/assets/cv/Ashish_Suman_CV_Academic.pdf">Academic CV</a>
-      <a class="button button--ghost" href="/assets/cv/Ashish_Suman_Resume.pdf">Résumé</a>
-      <a class="hero__email" href="{{ mailto }}">{{ email_html }}</a>
-    </p>
-  </div>
+<section class="hero glow">
+  <div class="wrap hero__grid">
+    <div class="hero__text">
+      <p class="status"><span class="status__dot" aria-hidden="true"></span>{{ site.status }}</p>
+      <h1 class="hero__title">{{ site.headline }}</h1>
+      <p class="hero__intro">{{ site.intro }}</p>
+      <p class="hero__before">{{ site.before }}</p>
+      <div class="actions">
+        <a class="button" href="/contact/">Get in touch</a>
+        <a class="button button--ghost" href="/assets/cv/Ashish_Suman_CV_Academic.pdf">Academic CV</a>
+        <a class="button button--ghost" href="/assets/cv/Ashish_Suman_Resume.pdf">Résumé</a>
+      </div>
+    </div>
 
-  <figure class="hero-map" data-cities='{{ hero_cities|tojson }}'>
-    <div class="hero-map__tabs" role="group" aria-label="Choose a city">
-    {% for c in hero_cities %}
-      <button type="button" data-city="{{ c.key }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ c.label }}</button>
-    {% endfor %}
-    </div>
-    <div class="hero-map__frame">
-      <img class="hero-map__still" src="{{ hero_cities[0].still }}" width="800" height="800"
-           alt="Map of the 60 by 60 kilometre area around {{ hero_cities[0].label }}: impervious surface mapped by 2001 in grey, and land first detected as impervious from 2002 to 2021 in colours from purple to yellow, spreading outward from the older city.">
-      <canvas class="hero-map__canvas" aria-hidden="true"></canvas>
-      <p class="hero-map__year mono" aria-hidden="true">2021</p>
-      <p class="hero-map__city label" aria-hidden="true">{{ hero_cities[0].label }}</p>
-      <div class="hero-map__scale" aria-hidden="true"><span class="hero-map__scale-bar"></span><span class="mono">10 km</span></div>
-      <svg class="hero-map__inset" viewBox="{{ india.viewbox|join(' ') }}" aria-hidden="true">
-        <use href="#india-lo"/>
-        <rect class="hero-map__inset-box" x="{{ hero_cities[0].x - 30 }}" y="{{ hero_cities[0].y - 30 }}" width="60" height="60"/>
-        <circle class="hero-map__inset-dot" cx="{{ hero_cities[0].x }}" cy="{{ hero_cities[0].y }}" r="120"/>
-      </svg>
-      <p class="hero-map__loading mono" hidden>Loading…</p>
-    </div>
-    <div class="hero-map__controls js-only">
-      <button type="button" class="hero-map__play" aria-label="Play the years">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-play" d="M4 2.5v11l9-5.5Z"/><path class="i-pause" d="M4 2.5h3v11H4ZM9 2.5h3v11H9Z"/></svg>
-      </button>
-      <label class="sr-only" for="hero-year">Year</label>
-      <input id="hero-year" class="hero-map__slider" type="range" min="2001" max="2021" step="1" value="2021">
-    </div>
-    <div class="ramp" aria-hidden="true">
-      <span class="ramp__base"><span class="ramp__swatch"></span>by 2001</span>
-      <span class="ramp__bar"></span>
-      <span class="ramp__ticks mono"><span>2002</span><span>2011</span><span>2021</span></span>
-    </div>
-    <figcaption>
-      <em>Impervious surface by the year it was first detected</em> (GISA-new, 30&nbsp;m; Ren et al. 2025, CC&nbsp;BY&nbsp;4.0), 60&nbsp;×&nbsp;60&nbsp;km around each city.
-      <details>
-        <summary>About this map</summary>
-        <p>Dates before 2001 are not comparable across India, because the earliest usable Landsat image differs from place to place, so everything mapped by 2001 is one grey. These are the product's mapped dates, with its own errors: the map does not measure how fast any city grew.</p>
-      </details>
-    </figcaption>
-  </figure>
+    <figure class="hero-map" data-cities='{{ hero_cities|tojson }}'>
+      <div class="hero-map__tabs" role="group" aria-label="Choose a city">
+      {% for c in hero_cities %}
+        <button type="button" data-city="{{ c.key }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ c.label }}</button>
+      {% endfor %}
+      </div>
+      <div class="hero-map__frame">
+        <img class="hero-map__still" src="{{ hero_cities[0].still }}" width="800" height="800"
+             alt="Map of the 60 by 60 kilometre area around {{ hero_cities[0].label }}: impervious surface mapped by 2001 in grey, and land first detected as impervious from 2002 to 2021 in colours from purple to yellow, spreading outward from the older city.">
+        <canvas class="hero-map__canvas" aria-hidden="true"></canvas>
+        <p class="hero-map__year mono" aria-hidden="true">2021</p>
+        <p class="hero-map__city label" aria-hidden="true">{{ hero_cities[0].label }}</p>
+        <div class="hero-map__scale" aria-hidden="true"><span class="hero-map__scale-bar"></span><span class="mono">10 km</span></div>
+        <svg class="hero-map__inset" viewBox="{{ india.viewbox|join(' ') }}" aria-hidden="true">
+          <use href="#india-lo"/>
+          <rect class="hero-map__inset-box" x="{{ hero_cities[0].x - 30 }}" y="{{ hero_cities[0].y - 30 }}" width="60" height="60"/>
+          <circle class="hero-map__inset-dot" cx="{{ hero_cities[0].x }}" cy="{{ hero_cities[0].y }}" r="120"/>
+        </svg>
+        <p class="hero-map__loading mono" hidden>Loading…</p>
+      </div>
+      <div class="hero-map__controls js-only">
+        <button type="button" class="hero-map__play" aria-label="Play the years">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-play" d="M4 2.5v11l9-5.5Z"/><path class="i-pause" d="M4 2.5h3v11H4ZM9 2.5h3v11H9Z"/></svg>
+        </button>
+        <label class="sr-only" for="hero-year">Year</label>
+        <input id="hero-year" class="hero-map__slider" type="range" min="2001" max="2021" step="1" value="2021">
+      </div>
+      <div class="ramp" aria-hidden="true">
+        <span class="ramp__base"><span class="ramp__swatch"></span>by 2001</span>
+        <span class="ramp__bar"></span>
+        <span class="ramp__ticks mono"><span>2002</span><span>2011</span><span>2021</span></span>
+      </div>
+      <figcaption>
+        <em>Impervious surface by the year it was first detected</em> (GISA-new, 30&nbsp;m; Ren et al. 2025, CC&nbsp;BY&nbsp;4.0), 60&nbsp;×&nbsp;60&nbsp;km around each city.
+        <details>
+          <summary>About this map</summary>
+          <p>Dates before 2001 are not comparable across India, because the earliest usable Landsat image differs from place to place, so everything mapped by 2001 is one grey. These are the product's mapped dates, with its own errors: the map does not measure how fast any city grew.</p>
+        </details>
+      </figcaption>
+    </figure>
+  </div>
 </section>
 
-<section class="section" aria-labelledby="work-title">
-  <h2 id="work-title">Selected work</h2>
-  <div class="cards">
-    {% for p in featured %}{% include "_card.html" %}{% endfor %}
+<section class="band band--flush" aria-labelledby="work-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="work-title">Selected work</h2>
+      <a class="more" href="/projects/">All projects →</a>
+    </div>
+    <div class="cards">
+      {% for p in featured %}{% include "_card.html" %}{% endfor %}
+    </div>
   </div>
-  <p class="more"><a href="/projects/">All projects →</a></p>
 </section>
 
-<section class="section split" aria-label="Experience, education and publications">
-  <div>
-    <h2>Experience</h2>
-    <ol class="dated-list">
-    {% for r in snapshot.work %}<li><span class="mono">{{ r.when }}</span><span>{{ r.role }}<br><span class="muted">{{ r.org }}</span></span></li>{% endfor %}
-    </ol>
-    <h2 class="split__next">Education</h2>
-    <ol class="dated-list">
-    {% for r in snapshot.education %}<li><span class="mono">{{ r.when }}</span><span>{{ r.role }}<br><span class="muted">{{ r.org }}</span></span></li>{% endfor %}
-    </ol>
-    <p class="more"><a href="/cv/">Full CV →</a></p>
+<section class="band band--tint" aria-label="Experience, education and publications">
+  <div class="wrap split">
+    <div>
+      <h2>Experience</h2>
+      <ol class="dated-list">
+      {% for r in snapshot.work %}<li><span class="mono">{{ r.when }}</span><span><strong>{{ r.role }}</strong><span class="muted">{{ r.org }}</span></span></li>{% endfor %}
+      </ol>
+      <h2 class="split__next">Education</h2>
+      <ol class="dated-list">
+      {% for r in snapshot.education %}<li><span class="mono">{{ r.when }}</span><span><strong>{{ r.role }}</strong><span class="muted">{{ r.org }}</span></span></li>{% endfor %}
+      </ol>
+      <p class="label split__next">Tools I use</p>
+      <ul class="chips">{% for t in site.toolbox %}<li>{{ t }}</li>{% endfor %}</ul>
+      <p class="split__next"><a class="more" href="/cv/">Full CV →</a></p>
+    </div>
+    <div>
+      <div class="section-head">
+        <h2>Publications</h2>
+        <a class="more" href="/publications/">All publications →</a>
+      </div>
+      <ol class="pubs">
+      {% for g in pubs.groups if g.key in ("articles", "chapters") %}{% for item in g["items"] %}{{ pub(item) }}{% endfor %}{% endfor %}
+      </ol>
+    </div>
   </div>
-  <div>
-    <h2>Publications</h2>
-    <ol class="pubs">
-    {% for g in pubs.groups if g.key in ("articles", "chapters") %}{% for item in g["items"] %}{{ pub(item) }}{% endfor %}{% endfor %}
-    </ol>
-    <p class="more"><a href="/publications/">All publications →</a></p>
+</section>
+
+<section class="band" aria-labelledby="cta-title">
+  <div class="wrap">
+    <div class="cta">
+      <div>
+        <h2 id="cta-title">Get in touch</h2>
+        <p>{{ site.contact.cta }}</p>
+      </div>
+      <div class="actions">
+        <a class="button" href="/contact/?topic=research">Research collaboration</a>
+        <a class="button button--ghost" href="/contact/?topic=projects">Project with an organisation</a>
+      </div>
+    </div>
   </div>
 </section>
 {% endblock %}

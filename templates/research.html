@@ -1,34 +1,40 @@
 {% extends "base.html" %}
 {% block main %}
-<header class="page-head">
-  <h1>Research</h1>
-  <p class="lede">{{ research.lede }}</p>
+<header class="page-head glow">
+  <div class="wrap">
+    <h1>Research</h1>
+    <p class="lede">{{ research.lede }}</p>
+  </div>
 </header>
 
-<section class="section section--tight split split--wide" aria-label="The thesis">
-  <div class="prose">{{ research.statement|md }}</div>
-  <aside class="factbox">
-    <p class="label">PhD thesis</p>
-    <p class="factbox__aim"><em>“{{ research.aim }}”</em></p>
-    <dl class="kv">
-      <div><dt>Where</dt><dd>School of Environmental Sciences, Jawaharlal Nehru University, New Delhi</dd></div>
-      <div><dt>Supervisor</dt><dd>{{ site.supervisor }}</dd></div>
-      <div><dt>Since</dt><dd>February 2023; UGC Senior Research Fellow from 2025</dd></div>
-    </dl>
-  </aside>
+<section class="band band--flush" aria-label="The thesis">
+  <div class="wrap split split--wide">
+    <div class="prose">{{ research.statement|md }}</div>
+    <aside class="panel">
+      <p class="label">PhD thesis</p>
+      <p class="panel__aim">“{{ research.aim }}”</p>
+      <dl class="kv">
+        <div><dt>Where</dt><dd>School of Environmental Sciences, Jawaharlal Nehru University, New Delhi</dd></div>
+        <div><dt>Supervisor</dt><dd>{{ site.supervisor }}</dd></div>
+        <div><dt>Since</dt><dd>February 2023; UGC Senior Research Fellow from 2025</dd></div>
+      </dl>
+    </aside>
+  </div>
 </section>
 
-<section class="section" aria-labelledby="obj-title">
-  <h2 id="obj-title">Three questions</h2>
-  <div class="objectives">
-  {% for o in research.objectives %}
-    <article class="objective thread-{{ o.thread }}">
-      <p class="objective__num mono">{{ o.num }}</p>
-      <h3>{{ o.title }}</h3>
-      <p>{{ o.text }}</p>
-      <p class="objective__status">{{ o.status }}</p>
-    </article>
-  {% endfor %}
+<section class="band band--tint" aria-labelledby="obj-title">
+  <div class="wrap">
+    <h2 id="obj-title">Three questions</h2>
+    <div class="objectives">
+    {% for o in research.objectives %}
+      <article class="objective thread-{{ o.thread }}">
+        <p class="objective__num">{{ o.num }}</p>
+        <h3>{{ o.title }}</h3>
+        <p>{{ o.text }}</p>
+        <p class="objective__status">{{ o.status }}</p>
+      </article>
+    {% endfor %}
+    </div>
   </div>
 </section>
 {% endblock %}

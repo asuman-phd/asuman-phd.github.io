@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% set c = site.contact %}
+{% block main %}
+<header class="page-head glow">
+  <div class="wrap">
+    <h1>Get in touch</h1>
+    <p class="lede">{{ c.intro }}</p>
+  </div>
+</header>
+
+<section class="band band--flush">
+  <div class="wrap split contact-grid">
+    <div>
+      <h2>I can help with</h2>
+      <ul class="helps">
+      {% for t in c.topics if t.text %}
+        <li><strong>{{ t.label }}</strong><span>{{ t.text }}</span></li>
+      {% endfor %}
+      </ul>
+      <p class="label">Directly</p>
+      <ul class="direct">
+        <li><a href="{{ mailto }}">{{ email_html }}</a></li>
+        <li><a href="{{ site.links[2].url }}" rel="me noopener">LinkedIn</a></li>
+        <li class="muted">{{ site.location }} · India Standard Time (UTC+5:30)</li>
+      </ul>
+    </div>
+
+    <div class="form-card">
+      <h2>Send a message</h2>
+      <form class="contact-form" method="post"
+        {% if c.form_key %}action="https://api.web3forms.com/submit"{% else %}action="{{ mailto }}" enctype="text/plain"{% endif %}
+        data-key="{{ c.form_key }}" data-to="{{ email_html }}">
+        {% if c.form_key %}
+        <input type="hidden" name="access_key" value="{{ c.form_key }}">
+        <input type="hidden" name="subject" value="Message from ashishsuman.org">
+        <input type="hidden" name="from_name" value="ashishsuman.org">
+        {% endif %}
+        <fieldset class="topics">
+          <legend>What is it about?</legend>
+          <div class="topics__list">
+          {% for t in c.topics %}
+            <label class="topic"><input type="radio" name="topic" value="{{ t.key }}" data-label="{{ t.label }}"{% if loop.first %} required{% endif %}><span>{{ t.label }}</span></label>
+          {% endfor %}
+          </div>
+        </fieldset>
+        <div class="two-up">
+          <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+        </div>
+        <div class="field"><label for="f-org">Organisation <span class="optional">(optional)</span></label><input id="f-org" name="organisation" autocomplete="organization"></div>
+        <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" required></textarea></div>
+        <div class="hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="form-foot">
+          <button class="button" type="submit">Send message</button>
+        </div>
+        <p class="form-status" role="status" aria-live="polite"></p>
+        <p class="form-note">{% if c.form_key %}Your message is delivered to my inbox by Web3Forms; nothing is stored on this site.{% else %}Sending opens your email app with the message ready to go.{% endif %}</p>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ asset('js/contact.js') }}" defer></script>
+{% endblock %}

@@ -10,7 +10,7 @@ Everything the site says lives in `content/`. You never edit HTML.
 
 | To change | Edit |
 |---|---|
-| Headline, introduction, links, menu, featured projects, the background list | `content/site.yml` |
+| Headline, introduction, status line, links, menu, featured projects, the background list, tools, contact topics | `content/site.yml` |
 | Jobs, education, awards, schools, teaching, tools, languages | `content/cv.yml` |
 | Publications (`site: false` keeps an item on the academic CV only) | `content/publications.yml` |
 | A project, or add one | `content/projects/<name>.md` (copy an existing one) |
@@ -28,6 +28,21 @@ Commit and push. GitHub rebuilds and publishes the site in about a minute.
 
 **When something changes:** add the publication or project, update the introduction in
 `content/site.yml` if your position changes, and run `--pdf --check`.
+
+## Contact form
+
+GitHub Pages cannot send email, so the form on `/contact/` hands messages to
+[Web3Forms](https://web3forms.com) (free: 250 messages a month; nothing is stored on this site).
+To switch it on:
+
+1. On web3forms.com, enter `asuman.phd@gmail.com` under "Create your Access Key". The key
+   arrives by email.
+2. Paste it into `content/site.yml` as `contact: form_key: "..."` (the key is meant to be
+   public), then build, check, commit and push.
+
+Until a key is set, the form opens the visitor's own email app with the message filled in.
+Topics are listed in `content/site.yml` (`contact: topics`); links such as
+`/contact/?topic=research` preselect one, and the gate fails on a topic that does not exist.
 
 ## The quality gate
 
@@ -73,12 +88,15 @@ India's boundary on this site.
 
 ## Design
 
-- **Atlas sheet:** a double neatline frame with corner coordinates, a scale bar under the
-  header that fills as you read, and one working map (the opening map of GISA-new year codes).
-- **Few pages, little text:** five sections (Research, Projects, Publications, Notes, CV). The
-  CVs carry the full record; the site carries the shortest true account of it.
-- **Colour = topic**, by topographic convention: red built-up, green vegetation, blue
-  environment, brown practice.
-- **Lettering:** condensed capitals for labels, italic serif for captions, monospace for
-  coordinates and dates. Fonts are self-hosted (SIL Open Font Licence); no tracking or cookies.
+- **Open, full-width layout:** content up to 1,400 px wide in full-width bands (a soft glow
+  behind page headings, a tinted band for experience and publications), no boxed frame.
+- **One working map:** the opening map of GISA-new year codes, with small locator maps on
+  project cards. A thin progress line under the header fills as you read.
+- **Few pages, little text:** Research, Projects, Publications, Notes, CV and Contact. The CVs
+  carry the full record; the site carries the shortest true account of it.
+- **Colour:** teal for the brand and a warm coral as the second colour; topic colours follow
+  map convention (red built-up, green vegetation, blue environment, ochre practice). Both
+  themes pass WCAG AA contrast for text.
+- **Type:** Source Serif 4 for headings, IBM Plex Sans for text, IBM Plex Mono for dates and
+  data. Fonts are self-hosted (SIL Open Font Licence); no tracking or cookies.
 - Works without JavaScript; respects reduced motion; light and dark themes.

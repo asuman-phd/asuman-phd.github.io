@@ -1,36 +1,42 @@
 {% extends "base.html" %}
 {% block main %}
 <article class="project thread-{{ p.thread }}">
-  <header class="page-head project__head">
-    <div>
-      <p class="label"><span class="thread-dot" aria-hidden="true"></span>{{ threads[p.thread].label }} · <span class="mono">{{ p.years }}</span></p>
-      <h1>{{ p.title }}</h1>
-      <p class="lede">{{ p.short }}</p>
+  <header class="page-head glow">
+    <div class="wrap project__head">
+      <div>
+        <p class="card__meta"><span class="pill">{{ threads[p.thread].label }}</span><span class="card__years mono">{{ p.years }}</span></p>
+        <h1>{{ p.title }}</h1>
+        <p class="lede">{{ p.short }}</p>
+      </div>
+      {% if p.place %}<figure class="project__locator">{{ locator(p, "lg") }}<figcaption>{{ p.place.label if p.place is mapping else "All of India" }}</figcaption></figure>{% endif %}
     </div>
-    {% if p.place %}<figure class="project__locator">{{ locator(p, "lg") }}<figcaption class="small">{{ p.place.label if p.place is mapping else "All of India" }}</figcaption></figure>{% endif %}
   </header>
 
-  <div class="split split--wide">
-    <div class="prose">{{ p.body|md }}
-      {% if p.links %}<p class="project__links">{% for l in p.links %}<a class="button" href="{{ l.url }}">{{ l.label }}</a> {% endfor %}</p>{% endif %}
-    </div>
-    <aside class="marginalia" aria-label="Project metadata">
-      <dl class="kv kv--stack">
-        <div><dt>Question</dt><dd>{{ p.question }}</dd></div>
-        {% if p.data %}<div><dt>Data</dt><dd>{{ p.data }}</dd></div>{% endif %}
-        {% if p.method %}<div><dt>Method</dt><dd>{{ p.method }}</dd></div>{% endif %}
-        {% if p.tools %}<div><dt>Tools</dt><dd>{{ p.tools }}</dd></div>{% endif %}
-        <div><dt>My role</dt><dd>{{ p.role }}</dd></div>
-        <div><dt>Output</dt><dd>{{ p.output|md_inline }}</dd></div>
-        <div><dt>Status</dt><dd>{{ p.status }}</dd></div>
-      </dl>
-    </aside>
-  </div>
+  <div class="band band--flush">
+    <div class="wrap">
+      <div class="split split--wide">
+        <div class="prose">{{ p.body|md }}
+          {% if p.links %}<p class="project__links">{% for l in p.links %}<a class="button" href="{{ l.url }}">{{ l.label }}</a> {% endfor %}</p>{% endif %}
+        </div>
+        <aside class="panel" aria-label="Project details">
+          <dl class="kv kv--stack">
+            <div><dt>Question</dt><dd>{{ p.question }}</dd></div>
+            {% if p.data %}<div><dt>Data</dt><dd>{{ p.data }}</dd></div>{% endif %}
+            {% if p.method %}<div><dt>Method</dt><dd>{{ p.method }}</dd></div>{% endif %}
+            {% if p.tools %}<div><dt>Tools</dt><dd>{{ p.tools }}</dd></div>{% endif %}
+            <div><dt>My role</dt><dd>{{ p.role }}</dd></div>
+            <div><dt>Output</dt><dd>{{ p.output|md_inline }}</dd></div>
+            <div><dt>Status</dt><dd>{{ p.status }}</dd></div>
+          </dl>
+        </aside>
+      </div>
 
-  <nav class="pager" aria-label="More projects">
-    {% if prev_p %}<a href="/projects/{{ prev_p.slug }}/" rel="prev"><span class="label">Newer</span>{{ prev_p.title }}</a>{% else %}<span></span>{% endif %}
-    <a href="/projects/" class="pager__index">All projects</a>
-    {% if next_p %}<a href="/projects/{{ next_p.slug }}/" rel="next"><span class="label">Older</span>{{ next_p.title }}</a>{% else %}<span></span>{% endif %}
-  </nav>
+      <nav class="pager" aria-label="More projects">
+        {% if prev_p %}<a href="/projects/{{ prev_p.slug }}/" rel="prev"><span class="label">Newer</span>{{ prev_p.title }}</a>{% else %}<span></span>{% endif %}
+        <a href="/projects/" class="pager__index">All projects</a>
+        {% if next_p %}<a href="/projects/{{ next_p.slug }}/" rel="next"><span class="label">Older</span>{{ next_p.title }}</a>{% else %}<span></span>{% endif %}
+      </nav>
+    </div>
+  </div>
 </article>
 {% endblock %}

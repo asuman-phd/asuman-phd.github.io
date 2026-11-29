@@ -1,7 +1,7 @@
 <article class="card thread-{{ p.thread }}">
   <a class="card__link" href="/projects/{{ p.slug }}/">
     <div class="card__head">
-      <p class="card__eyebrow"><span class="thread-dot" aria-hidden="true"></span>{{ threads[p.thread].label }} · <span class="mono">{{ p.years }}</span></p>
+      <p class="card__meta"><span class="pill">{{ threads[p.thread].label }}</span><span class="card__years mono">{{ p.years }}</span></p>
       {{ locator(p) }}
     </div>
     <h3 class="card__title">{{ p.title }}</h3>

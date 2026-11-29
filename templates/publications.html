@@ -1,14 +1,30 @@
 {% extends "base.html" %}
 {% from "_pubs.html" import pub with context %}
 {% block main %}
-<header class="page-head">
-  <h1>Publications</h1>
-  <p class="lede">Also on <a href="{{ site.links[0].url }}">Google Scholar</a> and <a href="{{ site.links[1].url }}">ORCID</a>.</p>
+<header class="page-head glow">
+  <div class="wrap">
+    <h1>Publications</h1>
+    <p class="lede">Journal articles, book chapters, work in preparation and reports.</p>
+  </div>
 </header>
-<section class="section section--tight">
-  {% for g in groups %}
-  <h2 class="group-title">{{ g.label }}</h2>
-  <ol class="pubs">{% for item in g["items"] %}{{ pub(item) }}{% endfor %}</ol>
-  {% endfor %}
+<section class="band band--flush">
+  <div class="wrap split split--wide">
+    <div>
+      {% for g in groups %}
+      <h2 class="group-title">{{ g.label }} <span class="count">· {{ g["items"]|length }}</span></h2>
+      <ol class="pubs">{% for item in g["items"] %}{{ pub(item) }}{% endfor %}</ol>
+      {% endfor %}
+    </div>
+    <aside class="panel">
+      <p class="label">Profiles</p>
+      <p>Citations and the full record are kept up to date on Google Scholar and ORCID.</p>
+      <div class="actions">
+        <a class="button button--ghost button--small" href="{{ site.links[0].url }}" rel="noopener">Google Scholar</a>
+        <a class="button button--ghost button--small" href="{{ site.links[1].url }}" rel="noopener">ORCID</a>
+      </div>
+      <p class="label split__next">Collaborate</p>
+      <p>For a research collaboration, <a href="/contact/?topic=research">write to me here</a>.</p>
+    </aside>
+  </div>
 </section>
 {% endblock %}

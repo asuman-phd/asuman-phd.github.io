@@ -1,11 +1,13 @@
 {% extends "base.html" %}
 {% block main %}
-<header class="page-head">
-  <h1>Projects</h1>
-  <p class="lede">Selected work from my PhD, government and survey analytics. Earlier work is listed in the <a href="/cv/academic/">academic CV</a>.</p>
+<header class="page-head glow">
+  <div class="wrap">
+    <h1>Projects</h1>
+    <p class="lede">Selected work from my PhD, government and survey analytics. Earlier work is listed in the <a href="/cv/academic/">academic CV</a>.</p>
+  </div>
 </header>
-<section class="section section--tight" aria-label="Projects">
-  <div class="cards">
+<section class="band band--flush" aria-label="Projects">
+  <div class="wrap cards">
     {% for p in projects %}{% include "_card.html" %}{% endfor %}
   </div>
 </section>

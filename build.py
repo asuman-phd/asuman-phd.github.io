@@ -176,6 +176,9 @@ class Site:
         for slug in self.site["featured"]:
             if slug not in self.by_slug:
                 sys.exit(f"featured project {slug} does not exist")
+        keys = [t["key"] for t in self.site["contact"]["topics"]]
+        if len(keys) != len(set(keys)) or not all(re.fullmatch(r"[a-z]+", k) for k in keys):
+            sys.exit("contact topics: keys must be unique lower-case words (they are used in ?topic= links)")
         ids = {e["id"] for e in self.cv["positions"] + self.cv["education"]}
         for row in self.site["snapshot"]:
             if row["id"] not in ids:
@@ -320,6 +323,8 @@ def build(drafts: bool = False) -> Site:
                prev_p=prev_p, next_p=next_p)
     render("/publications/", "publications.html", "Publications",
            "Publications by Ashish Suman: journal articles, book chapters and reports.", groups=S.site_pubs())
+    render("/contact/", "contact.html", "Get in touch",
+           "Contact Ashish Suman about research collaboration, positions, projects with organisations, or talks and training.")
     render("/cv/", "cv_index.html", "CV", "Academic CV and professional résumé of Ashish Suman.")
     render("/cv/academic/", "cv.html", "Academic CV", audience="academic")
     render("/cv/professional/", "cv.html", "Professional résumé", audience="professional")
@@ -445,6 +450,7 @@ BUDGET_HOME_KB = 1500
 def check() -> int:
     fails, notes = [], []
     pages = sorted(OUT.rglob("*.html"))
+    topics = {t["key"] for t in load_yaml("site.yml")["contact"]["topics"]}
     for page in pages:
         rel = "/" + page.relative_to(OUT).as_posix()
         text = page.read_text(encoding="utf-8")
@@ -465,6 +471,9 @@ def check() -> int:
         for link in sc.links:
             if link.startswith(("http://", "https://", "mailto:", "#", "data:")) or link.startswith("&#"):
                 continue
+            t = re.search(r"[?&]topic=([^&#]*)", link)
+            if link.startswith("/contact/") and t and t.group(1) not in topics:
+                fails.append(f"{rel}: contact link with unknown topic '{t.group(1)}'")
             target = link.split("#")[0].split("?")[0]
             if not target:
                 continue

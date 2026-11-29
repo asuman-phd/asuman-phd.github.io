@@ -14,13 +14,13 @@
 <meta property="og:url" content="{{ site.url }}{{ path }}">
 <meta property="og:image" content="{{ site.url }}/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f6f3ea" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#11161b" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e181b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/assets/img/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/source-serif-4-roman.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-sans-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ asset('css/atlas.css') }}">
 <script>(function(d){d.documentElement.classList.add('js');var t=null,q=location.search.match(/[?&]theme=(light|dark)/);try{t=localStorage.getItem('theme');}catch(e){}if(q)t=q[1];if(t==='light'||t==='dark')d.documentElement.setAttribute('data-theme',t);})(document);</script>
 <script type="application/ld+json">{{ jsonld }}</script>
@@ -30,7 +30,7 @@
 <a class="skip" href="#main">Skip to content</a>
 {% include "_defs.html" %}
 <header class="masthead">
-  <div class="masthead__inner">
+  <div class="wrap masthead__inner">
     <a class="brand" href="/" aria-label="{{ site.name }}, home">
       <img class="brand__portrait" src="/assets/img/portrait-104.webp" width="40" height="40" alt="">
       <span class="brand__text"><span class="brand__name">{{ site.name }}</span><span class="brand__role">{{ site.role_line }}</span></span>
@@ -42,19 +42,40 @@
       {% endfor %}
       </ul>
     </nav>
+    <a class="button button--small" href="/contact/"{% if path == "/contact/" %} aria-current="page"{% endif %}>Get in touch</a>
     <button class="theme-toggle" type="button" aria-label="Switch between light and dark theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13Z" fill="currentColor"/></svg></button>
   </div>
   <div class="scalebar" aria-hidden="true"><span class="scalebar__fill"></span></div>
 </header>
 
-<main id="main" class="sheet{% block mainclass %}{% endblock %}" data-nw="{{ home_coords.split(' ')[0] }}" data-se="{{ home_coords.split(' ')[1] }}">
+<main id="main">
 {% block main %}{% endblock %}
 </main>
 
-<footer class="margin">
-  <div class="margin__inner">
-    <p class="margin__contact"><a href="{{ mailto }}">{{ email_html }}</a>{% for l in site.links %} · <a href="{{ l.url }}" rel="me noopener">{{ l.label }}</a>{% endfor %}</p>
-    <p>Maps: {{ india.credit }} Impervious surface from GISA-new (Ren et al. 2025, CC&nbsp;BY&nbsp;4.0), drawn in the India Albers equal-area projection.</p>
+<footer class="site-footer">
+  <div class="wrap footer__grid">
+    <div>
+      <p class="footer__name">{{ site.name }}</p>
+      <p>{{ site.role_line }}<br>{{ site.location }} <span class="mono">· {{ home_coords }}</span></p>
+    </div>
+    <nav aria-label="Footer">
+      <p class="label">Pages</p>
+      <ul>
+        <li><a href="/">Home</a></li>
+        {% for item in nav %}<li><a href="{{ item.href }}">{{ item.label }}</a></li>{% endfor %}
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </nav>
+    <div>
+      <p class="label">Elsewhere</p>
+      <ul>
+        <li><a href="{{ mailto }}">Email</a></li>
+        {% for l in site.links %}<li><a href="{{ l.url }}" rel="me noopener">{{ l.label }}</a></li>{% endfor %}
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer__small">
+    <p>Maps: {{ india.credit }} Impervious surface from GISA-new (Ren et al. 2025, CC&nbsp;BY&nbsp;4.0), in the India Albers equal-area projection.</p>
     <p class="mono">© {{ built.year }} {{ site.name }} · Updated {{ built_label }} · No cookies or tracking · <a href="{{ site.github_repo }}">Source</a></p>
   </div>
 </footer>

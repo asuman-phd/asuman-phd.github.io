@@ -1,18 +1,23 @@
 {% extends "base.html" %}
 {% block main %}
-<header class="page-head">
-  <h1>CV</h1>
+<header class="page-head glow">
+  <div class="wrap">
+    <h1>CV</h1>
+    <p class="lede">Two versions of the same record: one for research positions, one for organisations.</p>
+  </div>
 </header>
-<section class="section section--tight cv-choice">
-  <article class="cv-doc">
-    <h2>Academic CV</h2>
-    <p>Education, research, publications, teaching and awards. Four pages.</p>
-    <p><a class="button" href="/assets/cv/Ashish_Suman_CV_Academic.pdf">PDF</a> <a href="/cv/academic/">Read online</a></p>
-  </article>
-  <article class="cv-doc">
-    <h2>Résumé</h2>
-    <p>Experience, skills and tools. Two pages.</p>
-    <p><a class="button" href="/assets/cv/Ashish_Suman_Resume.pdf">PDF</a> <a href="/cv/professional/">Read online</a></p>
-  </article>
+<section class="band band--flush">
+  <div class="wrap cv-choice">
+    <article class="panel cv-doc">
+      <h2>Academic CV</h2>
+      <p class="muted">Education, research, publications, teaching and awards. Four pages.</p>
+      <div class="actions"><a class="button" href="/assets/cv/Ashish_Suman_CV_Academic.pdf">Download PDF</a> <a class="button button--ghost" href="/cv/academic/">Read online</a></div>
+    </article>
+    <article class="panel cv-doc">
+      <h2>Résumé</h2>
+      <p class="muted">Experience, skills and tools. Two pages.</p>
+      <div class="actions"><a class="button" href="/assets/cv/Ashish_Suman_Resume.pdf">Download PDF</a> <a class="button button--ghost" href="/cv/professional/">Read online</a></div>
+    </article>
+  </div>
 </section>
 {% endblock %}

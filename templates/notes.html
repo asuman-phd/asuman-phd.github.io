@@ -1,18 +1,22 @@
 {% extends "base.html" %}
 {% block main %}
-<header class="page-head">
-  <h1>Notes</h1>
-  <p class="lede">Short technical notes on mapping India from satellite and census data.</p>
+<header class="page-head glow">
+  <div class="wrap">
+    <h1>Notes</h1>
+    <p class="lede">Short technical notes on mapping India from satellite and census data.</p>
+  </div>
 </header>
-<section class="section section--tight">
-  <ol class="notes-list">
-  {% for n in notes %}
-    <li>
-      <p class="mono small">{{ month(n.date) }}{% if n.status == "draft" %} · DRAFT{% endif %}</p>
-      <h2><a href="/notes/{{ n.slug }}/">{{ n.title }}</a></h2>
-      <p>{{ n.summary }}</p>
-    </li>
-  {% endfor %}
-  </ol>
+<section class="band band--flush">
+  <div class="wrap">
+    <ol class="notes-list">
+    {% for n in notes %}
+      <li>
+        <p class="mono small muted">{{ month(n.date) }}{% if n.status == "draft" %} · DRAFT{% endif %}</p>
+        <h2><a href="/notes/{{ n.slug }}/">{{ n.title }}</a></h2>
+        <p>{{ n.summary }}</p>
+      </li>
+    {% endfor %}
+    </ol>
+  </div>
 </section>
 {% endblock %}
