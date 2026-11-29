@@ -15,6 +15,12 @@
         <a class="button button--ghost" href="/assets/cv/Ashish_Suman_CV_Academic.pdf">Academic CV</a>
         <a class="button button--ghost" href="/assets/cv/Ashish_Suman_Resume.pdf">Résumé</a>
       </div>
+      {% set latest = pubs.groups[0]["items"][0] %}
+      <a class="latest" href="https://doi.org/{{ latest.doi }}">
+        <span class="latest__label">Latest journal article · {{ latest.year }}{% if latest.open_access %} · open access{% endif %}</span>
+        <span class="latest__title">{{ latest.title }}</span>
+        <span class="latest__venue">{{ latest.venue|md_inline }}</span>
+      </a>
     </div>
 
     <figure class="hero-map" data-cities='{{ hero_cities|tojson }}'>
