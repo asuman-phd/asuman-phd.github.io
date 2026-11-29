@@ -240,6 +240,7 @@ def build(drafts: bool = False) -> Site:
         shutil.rmtree(OUT)
     OUT.mkdir()
     shutil.copytree(STATIC, OUT / ASSETS.strip("/"))
+    shutil.copy2(STATIC / "img" / "favicon.ico", OUT / "favicon.ico")  # browsers and crawlers ask the root
 
     env = Environment(loader=FileSystemLoader(TEMPLATES), autoescape=select_autoescape(["html"]),
                       trim_blocks=True, lstrip_blocks=True)
@@ -254,7 +255,7 @@ def build(drafts: bool = False) -> Site:
 
     jsonld = {
         "@context": "https://schema.org", "@type": "Person", "name": S.site["name"],
-        "url": S.site["url"], "jobTitle": "Doctoral researcher; geospatial data scientist",
+        "url": S.site["url"], "image": S.site["url"] + "/assets/img/portrait-400.jpg", "jobTitle": "Doctoral researcher; geospatial data scientist",
         "affiliation": {"@type": "CollegeOrUniversity", "name": "Jawaharlal Nehru University"},
         "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Nalanda University"},
                      {"@type": "CollegeOrUniversity", "name": "University of Delhi"}],

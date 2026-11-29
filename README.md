@@ -49,7 +49,7 @@ publication, and run `--pdf --check`.
 |---|---|---|
 | `static/maps/india.json` (outline and states, India Albers, km) | `tools/make_india.py`, from the PhD project's Survey of India-derived layers | phd2 environment |
 | `static/maps/hero/*.png` (GISA year codes) and `*_2021.webp` | `tools/make_hero.py`, Earth Engine project `ashish-phd` | phd2 environment |
-| `static/img/og.jpg`, favicons | `tools/make_icons.py` | phd2 environment |
+| Portraits, favicons (`favicon.ico` is copied to the site root), `og.jpg` | `tools/make_icons.py`, from `../docs/Ashish-Face.jpg` (the source photo stays outside this repository; metadata is stripped) | phd2 environment |
 
 The opening map uses only the public GISA-new product (Ren et al. 2025, CC BY 4.0), never thesis
 results. Every page with a map carries the credit line "Boundaries derived from Survey of India 2011

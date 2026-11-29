@@ -9,7 +9,7 @@ github_repo: https://github.com/asuman-phd/asuman-phd.github.io
 location: New Delhi, India
 coords: {lat: 28.5402, lon: 77.1662, label: "JNU, New Delhi"}
 email: asuman.phd@gmail.com
-photo: ""            # e.g. img/ashish.jpg (square, at least 600 px). Empty = monogram.
+photo: "img/portrait-400.jpg"   # made by tools/make_icons.py from docs/Ashish-Face.jpg
 supervisor: "Prof. P. K. Joshi"
 
 description: >-
