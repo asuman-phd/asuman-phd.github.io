@@ -3,7 +3,6 @@ title: "Earth Engine: pass crsTransform, not scale, if you want one national gri
 date: 2026-11
 status: published
 summary: When every city is exported separately, a shared pixel grid keeps them aligned. In Earth Engine that grid survives only if you pass crsTransform and leave out scale.
-skills: [rs, code, repro]
 ---
 A national analysis in Earth Engine is usually run in pieces: one export per city, per state or
 per tile. If each piece chooses its own pixel grid, two neighbouring pieces can sit half a pixel

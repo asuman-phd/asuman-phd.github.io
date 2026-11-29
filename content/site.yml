@@ -1,6 +1,6 @@
-# Identity, navigation, legend and the home page.
+# Identity, navigation and the home page.
 # Everything the site says about you lives in content/: this file, cv.yml,
-# publications.yml, research.yml, work.yml, projects/*.md and notes/*.md.
+# publications.yml, research.yml, projects/*.md and notes/*.md.
 
 name: Ashish Suman
 role_line: Geospatial data scientist · PhD scholar, JNU
@@ -14,23 +14,31 @@ supervisor: "Prof. P. K. Joshi"
 
 description: >-
   Ashish Suman is a geospatial data scientist and PhD scholar at Jawaharlal Nehru
-  University, New Delhi. He measures urban expansion and greenspace for every urban
-  place in India from satellite and census data, and has worked in government,
-  development finance, teaching and survey analytics.
+  University, New Delhi, measuring urban expansion and greenspace for every urban place
+  in India from satellite and census data.
 
-headline: "I map how India urbanises: <em>every town</em>, not only the metros."
+# Home page
+headline: "I study how India's towns and cities grow."
 intro: >-
-  I am a geospatial data scientist and PhD scholar at Jawaharlal Nehru University,
-  New Delhi. I turn satellite, census and survey data into evidence for urban and
-  environmental decisions, from one district to every town in the country.
+  I'm a PhD scholar in environmental sciences at Jawaharlal Nehru University, New Delhi,
+  working with Prof. P. K. Joshi. My thesis measures how every urban place in India grew
+  between 2001 and 2021, and how much greenspace its residents can reach, from satellite
+  and census data.
+before: >-
+  Before the PhD I taught statistics and research methods at the University of Delhi, wrote
+  policy briefs at MyGov in the Government of India, and led a survey-analytics team working
+  across eight states.
+open_to: "Open to postdoctoral and research positions, and geospatial data-science roles, from 2027."
 
-now:
-  updated: 2026-11
-  items:
-    - "Writing my PhD thesis on how India's towns and cities grew between 2001 and 2021, and how much greenspace their residents can reach."
-    - "Out now, open access: a semantic-temporal scientometric analysis of urban expansion and green-space research, in the *Journal of Environmental Management*."
-    - "New chapter: a geospatial database of long-term climate and biophysical change in Ladakh (Springer)."
-    - "Open to postdoctoral, research and geospatial analytics roles from 2027."
+# The short background list on the home page. `id` is a position or degree in cv.yml,
+# which supplies the dates; `role` and `org` are the short labels shown here.
+snapshot:
+  - {id: jnu,         role: "Doctoral researcher, UGC Senior Research Fellow"}
+  - {id: designboxed, role: "Senior Data and Research Analyst, team lead", org: "Designboxed Creatives, Bengaluru"}
+  - {id: du,          role: "Assistant Professor", org: "University of Delhi"}
+  - {id: mygov,       role: "Young Executive, research and content", org: "MyGov, Government of India"}
+  - {id: masters,     role: "Master's, Ecology and Environment Studies", org: "Nalanda University"}
+  - {id: ba,          role: "B.A. (Honours), Humanities and Social Sciences", org: "University of Delhi"}
 
 links:
   - {key: scholar,  label: Google Scholar, url: "https://scholar.google.com/citations?user=KWULiQQAAAAJ&hl=en"}
@@ -38,102 +46,23 @@ links:
   - {key: linkedin, label: LinkedIn,       url: "https://www.linkedin.com/in/ashishsuman14/"}
   - {key: github,   label: GitHub,         url: "https://github.com/asuman-phd"}
 
+# Notes is added before CV automatically when a note is published.
 nav:
-  - {num: "01", label: Research,     href: /research/}
-  - {num: "02", label: Work,         href: /work/}
-  - {num: "03", label: Projects,     href: /projects/}
-  - {num: "04", label: Publications, href: /publications/}
-  - {num: "05", label: Teaching,     href: /teaching/}
-  - {num: "06", label: Approach,     href: /approach/}
-  - {num: "07", label: CV,           href: /cv/}
+  - {label: Research,     href: /research/}
+  - {label: Projects,     href: /projects/}
+  - {label: Publications, href: /publications/}
+  - {label: CV,           href: /cv/}
 
-# Research threads. Colours follow topographic-map convention:
+# Project topics. Colours follow topographic-map convention:
 # red for the built, green for vegetation, blue for water and climate, brown for relief.
 threads:
-  urban:    {label: Urban expansion,    note: "built-up land"}
-  green:    {label: Greenspace,         note: "vegetation"}
-  eco:      {label: Ecology & climate,  note: "environment"}
-  practice: {label: Policy & practice,  note: "government, programmes, teaching"}
+  urban:    {label: Urban expansion}
+  green:    {label: Greenspace}
+  eco:      {label: Ecology & climate}
+  practice: {label: Policy & practice}
 
-# The legend. Each skill has a map symbol (templates/_defs.html).
-skills:
-  rs:     Remote sensing & Earth Engine
-  gis:    GIS & cartography
-  code:   Python & R
-  stats:  Statistics & econometrics
-  survey: Surveys & fieldwork
-  dash:   Dashboards & BI
-  policy: Policy & government
-  teach:  Teaching & mentoring
-  repro:  Reproducible research
-  comm:   Communication & web
-
-featured: [urban-expansion-india, greenspace-india, scientometric-review, survey-analytics, nabard-kcc, mygov]
+featured: [urban-expansion-india, greenspace-india, survey-analytics]
 
 hero:
   default: delhi
   order: [delhi, mumbai, kolkata, bengaluru, hyderabad, patna]
-
-journey:
-  pins:
-    delhi:     {label: Delhi,        lat: 28.62, lon: 77.20}
-    hiware:    {label: Hiware Bazar, lat: 19.03, lon: 74.62}
-    hyderabad: {label: Hyderabad,    lat: 17.33, lon: 78.40}
-    ahmedabad: {label: Ahmedabad,    lat: 23.03, lon: 72.53}
-    rajgir:    {label: Rajgir,       lat: 25.03, lon: 85.42}
-    bengaluru: {label: Bengaluru,    lat: 12.97, lon: 77.59}
-  steps:
-    - when: 2013–2016
-      where: Delhi
-      states: [Delhi, Maharashtra]
-      pins: [delhi, hiware]
-      text: >-
-        B.A. (Honours) in Humanities and Social Sciences at the Cluster Innovation Centre,
-        University of Delhi, with mathematics and journalism. Ran the website and internet
-        radio of DU Community Radio and built its site. A study of Hiware Bazar, Maharashtra's
-        model village, won the best poster at the 2016 convocation.
-    - when: 2014–2015
-      where: Hyderabad and Ahmedabad
-      states: [Telangana, Gujarat]
-      pins: [hyderabad, ahmedabad]
-      text: >-
-        Presented a paper on community radio and rural development at NIRD&PR, Hyderabad.
-        Joined IIM Ahmedabad's Winter School on Public Policy and Social Change and wrote a
-        project report on the Right to Education.
-    - when: 2016–2018
-      where: Rajgir, Bihar
-      states: [Bihar]
-      pins: [rajgir]
-      text: >-
-        Master's in Ecology and Environment Studies at Nalanda University, in environmental
-        economics. Dissertation: what visitors would pay to conserve Nalanda Mahavihara. In 2017,
-        NABARD's only summer intern from Bihar, studying how farmers use the RuPay Kisan Credit Card.
-    - when: 2018–2019
-      where: New Delhi
-      states: [Delhi]
-      pins: [delhi]
-      text: >-
-        Young Executive at MyGov, Government of India: policy briefs, the Self for Society
-        digital-literacy campaign, and coordination for Pariksha Pe Charcha 2.0.
-    - when: 2019–2021
-      where: Delhi
-      states: [Delhi]
-      pins: [delhi]
-      text: >-
-        Assistant Professor at the Delhi School of Journalism, University of Delhi, and visiting
-        faculty at IGDTUW: statistics, environmental studies, research methods and disaster
-        management. Trained with NASA ARSET and Esri in Earth observation and spatial data science.
-    - when: 2021–2023
-      where: Bengaluru and eight states
-      states: [Uttar Pradesh, Punjab, Uttarakhand, Manipur, Goa, Karnataka, Rajasthan, Maharashtra]
-      pins: [bengaluru]
-      text: >-
-        Team lead for survey and programme analytics: dashboards, constituency reports and maps
-        from state to polling-booth scale, across eight states.
-    - when: 2023–now
-      where: JNU, New Delhi, and all of India
-      states: ["*"]
-      pins: [delhi]
-      text: >-
-        PhD at Jawaharlal Nehru University: impervious-surface growth and greenspace for every
-        urban place in India, 2001–2021.

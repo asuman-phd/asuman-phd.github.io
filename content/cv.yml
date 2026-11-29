@@ -133,17 +133,20 @@ positions:
     audience: [academic]
 
 education:
-  - degree: "PhD, Environmental Sciences"
+  - id: phd
+    degree: "PhD, Environmental Sciences"
     org: Jawaharlal Nehru University, School of Environmental Sciences
     start: 2023
     end: present
     note: "Supervisor: Prof. P. K. Joshi. Thesis aim: to understand the recent urban expansion processes and greenspace dynamics in Indian cities."
-  - degree: "Master's, Ecology and Environment Studies (environmental economics)"
+  - id: masters
+    degree: "Master's, Ecology and Environment Studies (environmental economics)"
     org: Nalanda University, School of Ecology and Environment Studies
     start: 2016
     end: 2018
     note: "CGPA 8.00. Dissertation: conservation perceptions and willingness to pay of visitors to Nalanda Mahavihara."
-  - degree: "B.A. (Honours), Humanities and Social Sciences, with Mathematics and Journalism"
+  - id: ba
+    degree: "B.A. (Honours), Humanities and Social Sciences, with Mathematics and Journalism"
     org: Cluster Innovation Centre, University of Delhi
     start: 2013
     end: 2016
@@ -181,6 +184,11 @@ teaching:
     - "Financial Assistance, Syllabus Revision and Question Paper Moderation committees, Delhi School of Journalism"
     - "Digital Content Committee, Delhi School of Journalism (2019–20)"
     - "Career Resource Cell, Nalanda University (2016–18)"
+
+# The "Core skills" line of the professional resume.
+core_skills: ["Remote sensing & Earth Engine", "GIS & cartography", "Python & R", "Statistics & econometrics",
+              "Surveys & fieldwork", "Dashboards & BI", "Policy & government", "Teaching & mentoring",
+              "Reproducible research", "Communication & web"]
 
 languages:
   - {name: Maithili, level: native}

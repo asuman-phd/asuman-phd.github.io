@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_pubs.html" import authors with context %}
+{% from "_pubs.html" import authors, after_authors with context %}
 {% block bodyclass %}page-cv{% endblock %}
 {% block main %}
 <article class="cv cv--{{ audience }}">
@@ -57,7 +57,7 @@
     <h2>{{ "Publications" if audience == "academic" else "Selected publications" }}</h2>
     {% for g in pubs.groups if audience == "academic" or g.key in ("articles", "chapters") %}
     <h3 class="cv__sub">{{ g.label }}</h3>
-    <ol class="cv__pubs">{% for item in g["items"] %}<li>{{ authors(item.authors) }}{% if item.year %} ({{ item.year }}){% endif %}. {{ item.title }}. {{ item.venue|md_inline }}.{% if item.doi %} doi:{{ item.doi }}{% endif %}</li>{% endfor %}</ol>
+    <ol class="cv__pubs">{% for item in g["items"] %}<li>{{ authors(item.authors) }}{{ after_authors(item) }} {{ item.title }}. {{ item.venue|md_inline }}.{% if item.doi %} doi:{{ item.doi }}{% endif %}</li>{% endfor %}</ol>
     {% endfor %}
   </section>
   {% endmacro %}
@@ -91,7 +91,7 @@
   {% else %}
     <section class="cv__section">
       <h2>Core skills</h2>
-      <ul class="cv__skills">{% for key, label in skills.items() %}<li>{{ label }}</li>{% endfor %}</ul>
+      <ul class="cv__skills">{% for s in cv.core_skills %}<li>{{ s }}</li>{% endfor %}</ul>
     </section>
     {{ positions("Experience") }}
     {{ education() }}

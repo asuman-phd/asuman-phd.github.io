@@ -1,11 +1,10 @@
 {% extends "base.html" %}
 {% block main %}
 <header class="page-head">
-  <p class="label">Field notes</p>
-  <h1>Field notes</h1>
-  <p class="lede">Short notes on methods: what I learned the hard way about measuring India from satellite and census data.</p>
+  <h1>Notes</h1>
+  <p class="lede">Short technical notes on mapping India from satellite and census data.</p>
 </header>
-<section class="section">
+<section class="section section--tight">
   <ol class="notes-list">
   {% for n in notes %}
     <li>

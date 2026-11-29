@@ -1,18 +1,20 @@
+# The Research page. Synopsis level only until the thesis papers are published:
+# questions and data, never the design or results (see build.py, FORBIDDEN).
+
 lede: >-
-  I study how India's towns and cities grow, and what that growth leaves for the people
-  who live in them, at the scale of the whole country.
+  How India's towns and cities grew between 2001 and 2021, and how much greenspace their
+  residents can reach.
 
 statement: |
-  India's urban growth is not only a story of its megacities. In 2011, about half of the
-  country's towns were *census towns*: urban by the census's tests, but governed as villages.
-  Studies of urban expansion often follow a sample of large cities, or stop at municipal
-  boundaries.
+  Studies of urban expansion in India usually follow a few large cities, or stop at municipal
+  boundaries. Yet in 2011 about half of India's towns were census towns: urban by the census's
+  tests, but governed as villages.
 
-  My PhD at Jawaharlal Nehru University measures how **every urban place in India** grew
-  between 2001 and 2021, and how much greenspace their residents can reach. It combines
-  30 m satellite records of land with the Census of India.
+  My PhD covers every urban place in the country, large and small. It combines 30 m satellite
+  records of land with the Census of India, and every reported number is produced, and
+  re-checked, by code under version control.
 
-  Results will appear here as they are published.
+  Results will be posted here once they are published.
 
 aim: "To understand the recent urban expansion processes and greenspace dynamics in Indian cities."
 
@@ -20,37 +22,15 @@ objectives:
   - num: "1"
     thread: urban
     title: "Urban expansion, 2001–2021"
-    questions:
-      - "How much land did India's urban places convert to impervious surface between 2001 and 2021, and where did it appear?"
-      - "What spatial forms did that growth take?"
-      - "How does the growth of land compare with the growth of population (SDG indicator 11.3.1), across sizes of place and regions?"
-    approach: "30 m satellite records of impervious surface combined with the Census of India, for every urban place."
-    status: "Manuscript and thesis chapter in preparation."
-    project: urban-expansion-india
+    text: "How much land India's urban places converted to impervious surface, where it appeared and in what forms, and how that compares with their population growth (SDG indicator 11.3.1)."
+    status: "Manuscript and thesis chapter in preparation"
   - num: "2"
     thread: green
-    title: "Greenspace distribution and availability"
-    questions:
-      - "What is the current distribution of greenspace across India's towns and cities?"
-      - "How do greenspace availability, residents' exposure and its inequality vary across cities?"
-      - "How does vegetation seasonality influence exposure and inequality?"
-    approach: "Satellite land cover combined with population data."
-    status: "Thesis chapter and manuscripts in preparation."
-    project: greenspace-india
+    title: "Greenspace today"
+    text: "How much greenspace the residents of India's towns and cities can reach, how unequally it is shared, and how the seasons change it."
+    status: "Thesis chapter and manuscripts in preparation"
   - num: "3"
     thread: green
     title: "Greenspace since 2001"
-    questions:
-      - "How has greenspace availability changed with rapid urbanisation, 2001–2021?"
-      - "How has residents' exposure to greenspace changed?"
-      - "What do these trajectories mean for greenspace strategy?"
-    approach: "Land-cover trajectories since 2001 for the same places."
-    status: "In progress."
-    project: greenspace-india
-
-design_title: "Approach in brief"
-design:
-  - "**Every urban place**, including the census towns that have no municipal body, not a sample of cities."
-  - "**Satellite and census together**: 30 m satellite records of land, combined with the Census of India's towns and population."
-  - "**One national equal-area grid**, so that an area means the same thing everywhere in the country."
-  - "**Auditable**: tests specified before their results, and every reported number traced to the script that produced it."
+    text: "How greenspace availability and residents' exposure to it have changed as these places urbanised."
+    status: "In progress"

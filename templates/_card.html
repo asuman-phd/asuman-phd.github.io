@@ -1,4 +1,4 @@
-<article class="card thread-{{ p.thread }}" data-skills="{{ p.skills|join(' ') }}">
+<article class="card thread-{{ p.thread }}">
   <a class="card__link" href="/projects/{{ p.slug }}/">
     <div class="card__head">
       <p class="card__eyebrow"><span class="thread-dot" aria-hidden="true"></span>{{ threads[p.thread].label }} · <span class="mono">{{ p.years }}</span></p>
@@ -6,12 +6,6 @@
     </div>
     <h3 class="card__title">{{ p.title }}</h3>
     <p class="card__short">{{ p.short }}</p>
-    <dl class="card__meta">
-      <div><dt>My role</dt><dd>{{ p.role }}</dd></div>
-      <div><dt>Output</dt><dd>{{ p.output|md_inline }}</dd></div>
-    </dl>
-    <ul class="symbols" aria-label="Skills used">
-      {% for s in p.skills %}<li title="{{ skills[s] }}"><svg aria-hidden="true"><use href="#sym-{{ s }}"/></svg><span class="sr-only">{{ skills[s] }}</span></li>{% endfor %}
-    </ul>
+    <p class="card__role">{{ p.role }}</p>
   </a>
 </article>

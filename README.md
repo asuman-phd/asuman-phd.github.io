@@ -10,13 +10,11 @@ Everything the site says lives in `content/`. You never edit HTML.
 
 | To change | Edit |
 |---|---|
-| The "Now" box, headline, links, menu, legend, route map | `content/site.yml` |
+| Headline, introduction, links, menu, featured projects, the background list | `content/site.yml` |
 | Jobs, education, awards, schools, teaching, tools, languages | `content/cv.yml` |
-| Publications | `content/publications.yml` |
+| Publications (`site: false` keeps an item on the academic CV only) | `content/publications.yml` |
 | A project, or add one | `content/projects/<name>.md` (copy an existing one) |
 | Research page text | `content/research.yml` |
-| Work page text | `content/work.yml` |
-| How I work page | `content/approach.yml` |
 | A field note | `content/notes/<name>.md`; set `status: published` to show it |
 
 Then, in a terminal in this folder:
@@ -28,8 +26,8 @@ uv run build.py --pdf --check    # reprint both CVs and run the quality gate
 
 Commit and push. GitHub rebuilds and publishes the site in about a minute.
 
-**Monthly, about 15 minutes:** update the "Now" box (with its month), add any new
-publication, and run `--pdf --check`.
+**When something changes:** add the publication or project, update the introduction in
+`content/site.yml` if your position changes, and run `--pdf --check`.
 
 ## The quality gate
 
@@ -75,10 +73,11 @@ India's boundary on this site.
 
 ## Design
 
-- **Atlas sheet:** a double neatline frame with corner coordinates, a title block for the
-  header, a numbered sheet index for the menu, a scale bar that fills as you read.
-- **Legend = skills:** each skill has a map symbol; selecting it lights the work that used it.
-- **Colour = thread**, by topographic convention: red built-up, green vegetation, blue
+- **Atlas sheet:** a double neatline frame with corner coordinates, a scale bar under the
+  header that fills as you read, and one working map (the opening map of GISA-new year codes).
+- **Few pages, little text:** five sections (Research, Projects, Publications, Notes, CV). The
+  CVs carry the full record; the site carries the shortest true account of it.
+- **Colour = topic**, by topographic convention: red built-up, green vegetation, blue
   environment, brown practice.
 - **Lettering:** condensed capitals for labels, italic serif for captions, monospace for
   coordinates and dates. Fonts are self-hosted (SIL Open Font Licence); no tracking or cookies.

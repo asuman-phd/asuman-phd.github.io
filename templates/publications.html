@@ -2,12 +2,11 @@
 {% from "_pubs.html" import pub with context %}
 {% block main %}
 <header class="page-head">
-  <p class="label">Sheet 04 · Publications</p>
   <h1>Publications</h1>
-  <p class="lede">Articles, chapters, reports and talks. Also on <a href="{{ site.links[0].url }}">Google Scholar</a> and <a href="{{ site.links[1].url }}">ORCID</a>.</p>
+  <p class="lede">Also on <a href="{{ site.links[0].url }}">Google Scholar</a> and <a href="{{ site.links[1].url }}">ORCID</a>.</p>
 </header>
-<section class="section">
-  {% for g in pubs.groups %}
+<section class="section section--tight">
+  {% for g in groups %}
   <h2 class="group-title">{{ g.label }}</h2>
   <ol class="pubs">{% for item in g["items"] %}{{ pub(item) }}{% endfor %}</ol>
   {% endfor %}

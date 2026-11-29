@@ -126,6 +126,11 @@ def span(start, end) -> str:
     return f"{month(start)} – {month(end)}"
 
 
+def years(start, end) -> str:
+    y1, y2 = str(start)[:4], "now" if str(end) == "present" else str(end)[:4]
+    return y1 if y1 == y2 else f"{y1}–{y2}"
+
+
 def obfuscate(email: str) -> str:
     return "".join(f"&#{ord(c)};" for c in email)
 
@@ -148,8 +153,6 @@ class Site:
         self.cv = load_yaml("cv.yml")
         self.pubs = load_yaml("publications.yml")
         self.research = load_yaml("research.yml")
-        self.work = load_yaml("work.yml")
-        self.approach = load_yaml("approach.yml")
         self.india = json.loads((STATIC / "maps" / "india.json").read_text(encoding="utf-8"))
         self.hero = json.loads((STATIC / "maps" / "hero" / "hero.json").read_text(encoding="utf-8"))
         self.projects = sorted(load_md_dir(CONTENT / "projects"), key=lambda p: str(p["sort"]), reverse=True)
@@ -160,34 +163,44 @@ class Site:
         self.validate()
 
     def validate(self) -> None:
-        skills, threads = self.site["skills"], self.site["threads"]
+        threads = self.site["threads"]
         for p in self.projects:
-            for key in ("title", "short", "thread", "years", "skills", "role", "question", "output"):
+            for key in ("title", "short", "thread", "years", "role", "question", "output"):
                 if not p.get(key):
                     sys.exit(f"project {p['slug']}: missing '{key}'")
             if p["thread"] not in threads:
                 sys.exit(f"project {p['slug']}: unknown thread {p['thread']}")
-            for s in p["skills"]:
-                if s not in skills:
-                    sys.exit(f"project {p['slug']}: unknown skill {s}")
             for st in p.get("states") or []:
                 if st not in self.india["states"]:
                     sys.exit(f"project {p['slug']}: unknown state {st}")
         for slug in self.site["featured"]:
             if slug not in self.by_slug:
                 sys.exit(f"featured project {slug} does not exist")
-        for step in self.site["journey"]["steps"]:
-            for st in step["states"]:
-                if st != "*" and st not in self.india["states"]:
-                    sys.exit(f"journey step {step['where']}: unknown state {st}")
-        for group in self.pubs["groups"]:
-            for item in group["items"]:
-                if item.get("project") and item["project"] not in self.by_slug:
-                    sys.exit(f"publication '{item['title'][:40]}': unknown project {item['project']}")
-        for cap in self.work["capabilities"]:
-            for slug in cap.get("evidence", []):
-                if slug not in self.by_slug:
-                    sys.exit(f"capability {cap['title']}: unknown project {slug}")
+        ids = {e["id"] for e in self.cv["positions"] + self.cv["education"]}
+        for row in self.site["snapshot"]:
+            if row["id"] not in ids:
+                sys.exit(f"snapshot: no position or degree '{row['id']}' in cv.yml")
+
+    def site_pubs(self) -> list[dict]:
+        """Publication groups as the Publications page shows them (items marked `site: false` stay CV-only)."""
+        out = []
+        for g in self.pubs["groups"]:
+            items = [i for i in g["items"] if i.get("site", True)]
+            if g.get("site", True) and items:
+                out.append({**g, "label": g.get("site_label", g["label"]), "items": items})
+        return out
+
+    def snapshot(self) -> dict[str, list[dict]]:
+        """The short background list on the home page. Labels come from site.yml, dates from cv.yml."""
+        pos = {e["id"]: e for e in self.cv["positions"]}
+        edu = {e["id"]: e for e in self.cv["education"]}
+        out = {"work": [], "education": []}
+        for row in self.site["snapshot"]:
+            src = pos.get(row["id"]) or edu[row["id"]]
+            out["work" if row["id"] in pos else "education"].append(
+                {"when": years(src["start"], src["end"]), "role": row["role"],
+                 "org": row.get("org", src["org"])})
+        return out
 
     # -- geometry helpers ---------------------------------------------------
     def xy(self, lat: float, lon: float) -> tuple[float, float]:
@@ -247,11 +260,8 @@ def build(drafts: bool = False) -> Site:
     env.filters.update(md=md, md_inline=md_inline, month=month)
     nav = list(S.site["nav"])
     if S.notes:
-        nav.insert(-1, {"num": "", "label": "Notes", "href": "/notes/"})
-    for i, item in enumerate(nav, 1):
-        item["num"] = f"{i:02d}"
+        nav.insert(-1, {"label": "Notes", "href": "/notes/"})
     lat, lon = S.site["coords"]["lat"], S.site["coords"]["lon"]
-    skill_counts = {k: sum(k in p["skills"] for p in S.projects) for k in S.site["skills"]}
 
     jsonld = {
         "@context": "https://schema.org", "@type": "Person", "name": S.site["name"],
@@ -265,10 +275,9 @@ def build(drafts: bool = False) -> Site:
     }
 
     common = dict(
-        site=S.site, cv=S.cv, pubs=S.pubs, research=S.research, work=S.work, approach=S.approach,
+        site=S.site, cv=S.cv, pubs=S.pubs, research=S.research,
         projects=S.projects, by_slug=S.by_slug, notes=S.notes, nav=nav, india=S.india,
-        skills=S.site["skills"], threads=S.site["threads"], skill_counts=skill_counts,
-        locator=S.locator, xy=S.xy, span=span, month=month, asset=asset_url,
+        threads=S.site["threads"], locator=S.locator, xy=S.xy, span=span, month=month, asset=asset_url,
         email_html=Markup(obfuscate(S.site["email"])),
         mailto=Markup(obfuscate("mailto:" + S.site["email"])),
         home_coords=coords_label(lat, lon), coords_label=coords_label,
@@ -297,32 +306,25 @@ def build(drafts: bool = False) -> Site:
                             "src": f"{ASSETS}/maps/hero/{key}.png",
                             "still": f"{ASSETS}/maps/hero/{key}_2021.webp"})
 
-    pins = {k: {**v, "xy": S.xy(v["lat"], v["lon"])} for k, v in S.site["journey"]["pins"].items()}
-    visited = sorted({s for step in S.site["journey"]["steps"] for s in step["states"] if s != "*"})
-
     featured = [S.by_slug[s] for s in S.site["featured"]]
     render("/", "home.html", S.site["name"], featured=featured, hero_cities=hero_cities,
-           pins=pins, visited=visited)
+           snapshot=S.snapshot())
     render("/research/", "research.html", "Research",
-           "Ashish Suman's research: urban expansion and greenspace for every urban place in India, 2001–2021.")
-    render("/work/", "work.html", "Work with me",
-           "What Ashish Suman offers organisations: national-scale geospatial analysis, survey and programme analytics, policy research and training.")
-    render("/projects/", "projects.html", "Projects", "Projects by Ashish Suman, each with its question, data, method, tools and role.")
+           "Ashish Suman's PhD research: urban expansion and greenspace for every urban place in India, 2001–2021.")
+    render("/projects/", "projects.html", "Projects",
+           "Selected projects by Ashish Suman: national-scale satellite analysis, survey analytics and policy research.")
     for i, p in enumerate(S.projects):
         prev_p = S.projects[i - 1] if i > 0 else None
         next_p = S.projects[i + 1] if i + 1 < len(S.projects) else None
         render(f"/projects/{p['slug']}/", "project.html", p["title"], p["short"], p=p,
                prev_p=prev_p, next_p=next_p)
     render("/publications/", "publications.html", "Publications",
-           "Publications by Ashish Suman: journal articles, book chapters, reports and presentations.")
-    render("/teaching/", "teaching.html", "Teaching", "Courses taught, dissertations supervised and training by Ashish Suman.")
-    render("/approach/", "approach.html", "How I work",
-           "How Ashish Suman builds auditable analyses: raw data never edited, gates, a claims register and full regeneration.")
+           "Publications by Ashish Suman: journal articles, book chapters and reports.", groups=S.site_pubs())
     render("/cv/", "cv_index.html", "CV", "Academic CV and professional résumé of Ashish Suman.")
     render("/cv/academic/", "cv.html", "Academic CV", audience="academic")
     render("/cv/professional/", "cv.html", "Professional résumé", audience="professional")
     if S.notes:
-        render("/notes/", "notes.html", "Field notes", "Methods notes on remote sensing, GIS and reproducible analysis for India.")
+        render("/notes/", "notes.html", "Notes", "Technical notes on mapping India from satellite and census data.")
         for n in S.notes:
             render(f"/notes/{n['slug']}/", "note.html", n["title"], n.get("summary"), n=n)
     render("/404.html", "404.html", "Page not found")

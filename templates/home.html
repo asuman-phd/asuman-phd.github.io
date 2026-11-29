@@ -3,29 +3,17 @@
 {% block bodyclass %}page-home{% endblock %}
 {% block head %}<link rel="preload" href="{{ hero_cities[0].still }}" as="image">{% endblock %}
 {% block main %}
-<section class="hero" data-coords="{{ home_coords }}">
+<section class="hero">
   <div class="hero__text">
-    <p class="label">Sheet 00 · Index &nbsp;·&nbsp; New Delhi</p>
-    <h1 class="hero__title">{{ site.headline|safe }}</h1>
+    <h1 class="hero__title">{{ site.headline }}</h1>
     <p class="lede">{{ site.intro }}</p>
-    <div class="doors">
-      <a class="door" href="/research/">
-        <span class="label">For researchers</span>
-        <span class="door__title">Research, publications and academic CV</span>
-        <span class="door__arrow" aria-hidden="true">→</span>
-      </a>
-      <a class="door" href="/work/">
-        <span class="label">For organisations</span>
-        <span class="door__title">Projects, skills and résumé</span>
-        <span class="door__arrow" aria-hidden="true">→</span>
-      </a>
-    </div>
-    <aside class="now" aria-labelledby="now-title">
-      <h2 class="label" id="now-title">Now <span class="mono">· {{ month(site.now.updated) }}</span></h2>
-      <ul>
-      {% for item in site.now["items"] %}<li>{{ item|md_inline }}</li>{% endfor %}
-      </ul>
-    </aside>
+    <p>{{ site.before }}</p>
+    <p class="hero__open">{{ site.open_to }}</p>
+    <p class="hero__actions">
+      <a class="button" href="/assets/cv/Ashish_Suman_CV_Academic.pdf">Academic CV</a>
+      <a class="button button--ghost" href="/assets/cv/Ashish_Suman_Resume.pdf">Résumé</a>
+      <a class="hero__email" href="{{ mailto }}">{{ email_html }}</a>
+    </p>
   </div>
 
   <figure class="hero-map" data-cities='{{ hero_cities|tojson }}'>
@@ -61,90 +49,44 @@
       <span class="ramp__ticks mono"><span>2002</span><span>2011</span><span>2021</span></span>
     </div>
     <figcaption>
-      <em>Impervious surface by year first detected,</em> GISA-new at 30&nbsp;m (Ren et al. 2025, CC&nbsp;BY&nbsp;4.0). Grey: mapped by 2001. A 60&nbsp;×&nbsp;60&nbsp;km window around each city, on the national equal-area grid of my thesis.
+      <em>Impervious surface by the year it was first detected</em> (GISA-new, 30&nbsp;m; Ren et al. 2025, CC&nbsp;BY&nbsp;4.0), 60&nbsp;×&nbsp;60&nbsp;km around each city.
       <details>
         <summary>About this map</summary>
-        <p>Each pixel holds the year in which the GISA-new product first detected it as impervious. Earlier first-detection dates are not comparable across India, because the earliest usable Landsat image differs from place to place, so everything detected by 2001 is drawn in one grey. Each year then lights up as it is first detected, brightest at the moment it appears.</p>
-        <p>These are a public product's mapped dates, each carrying the product's own error; the map is not a measurement of how fast any city grew. The windows are cut on the same 30&nbsp;m grid as my thesis, with nearest-neighbour sampling so no year code is invented.</p>
+        <p>Dates before 2001 are not comparable across India, because the earliest usable Landsat image differs from place to place, so everything mapped by 2001 is one grey. These are the product's mapped dates, with its own errors: the map does not measure how fast any city grew.</p>
       </details>
     </figcaption>
   </figure>
 </section>
 
-<section class="section sheets" aria-labelledby="sheets-title" data-coords="{{ home_coords }}">
-  <header class="section-head">
-    <p class="label">Sheet index</p>
-    <h2 id="sheets-title">Selected work</h2>
-    <p>Each project is a sheet with the same marginal notes: the question, the data, the method, the tools, and what I did.</p>
-  </header>
-  <div class="sheets__grid">
-    {% include "_legend.html" %}
-    <div class="cards">
-      {% for p in featured %}{% include "_card.html" %}{% endfor %}
-    </div>
+<section class="section" aria-labelledby="work-title">
+  <h2 id="work-title">Selected work</h2>
+  <div class="cards">
+    {% for p in featured %}{% include "_card.html" %}{% endfor %}
   </div>
-  <p class="more"><a href="/projects/">All {{ projects|length }} project sheets, with the full legend →</a></p>
+  <p class="more"><a href="/projects/">All projects →</a></p>
 </section>
 
-<section class="section journey" id="journey" aria-labelledby="journey-title">
-  <header class="section-head">
-    <p class="label">Route map · 2013 → today</p>
-    <h2 id="journey-title">From one campus to every town</h2>
-    <p>Thirteen years of work, place by place: community media, ecology, government, the classroom, analytics and a national PhD.</p>
-  </header>
-  <div class="journey__grid">
-    <div class="journey__map">
-      <svg viewBox="{{ india.viewbox|join(' ') }}" role="img" aria-label="Map of India with the states where I have studied and worked highlighted">
-        <g class="journey__states">
-        {% for name, d in india.states.items() %}
-          <path d="{{ d }}" data-name="{{ name }}"{% if name in visited %} class="is-visited"{% endif %}/>
-        {% endfor %}
-        </g>
-        <g class="journey__pins">
-        {% for key, pin in pins.items() %}
-          <g class="pin is-shown" data-pin="{{ key }}" transform="translate({{ pin.xy[0] }} {{ pin.xy[1] }})">
-            <circle r="26"/><text x="48" y="22">{{ pin.label }}</text>
-          </g>
-        {% endfor %}
-        </g>
-      </svg>
-      <p class="credit small">{{ india.credit }}</p>
-    </div>
-    <ol class="journey__steps">
-    {% for step in site.journey.steps %}
-      <li class="step" data-states="{{ step.states|join('|') }}" data-pins="{{ step.pins|join(' ') }}">
-        <p class="step__when mono">{{ step.when }}</p>
-        <h3 class="step__where">{{ step.where }}</h3>
-        <p>{{ step.text }}</p>
-      </li>
-    {% endfor %}
-    </ol>
-  </div>
-</section>
-
-<section class="section split" aria-labelledby="pubs-title">
+<section class="section split" aria-label="Experience, education and publications">
   <div>
-    <header class="section-head">
-      <p class="label">Gazetteer · published</p>
-      <h2 id="pubs-title">Recent publications</h2>
-    </header>
+    <h2>Experience</h2>
+    <ol class="dated-list">
+    {% for r in snapshot.work %}<li><span class="mono">{{ r.when }}</span><span>{{ r.role }}<br><span class="muted">{{ r.org }}</span></span></li>{% endfor %}
+    </ol>
+    <h2 class="split__next">Education</h2>
+    <ol class="dated-list">
+    {% for r in snapshot.education %}<li><span class="mono">{{ r.when }}</span><span>{{ r.role }}<br><span class="muted">{{ r.org }}</span></span></li>{% endfor %}
+    </ol>
+    <p class="more"><a href="/cv/">Full CV →</a></p>
+  </div>
+  <div>
+    <h2>Publications</h2>
     <ol class="pubs">
     {% for g in pubs.groups if g.key in ("articles", "chapters") %}{% for item in g["items"] %}{{ pub(item) }}{% endfor %}{% endfor %}
     </ol>
-    <p class="more"><a href="/publications/">All publications, reports and talks →</a></p>
+    <p class="more"><a href="/publications/">All publications →</a></p>
   </div>
-  <aside class="contact-card" aria-labelledby="contact-title">
-    <img class="contact-card__portrait" src="/assets/img/portrait-192.webp" width="96" height="96" alt="Portrait of Ashish Suman" loading="lazy">
-    <p class="label">Get in touch</p>
-    <h2 id="contact-title">Working on India's towns, land or environment?</h2>
-    <p>I am glad to hear about research collaborations, positions and projects.</p>
-    <p class="contact-card__email"><a href="{{ mailto }}">{{ email_html }}</a></p>
-    <ul class="plainlist">{% for l in site.links %}<li><a href="{{ l.url }}" rel="me noopener">{{ l.label }}</a></li>{% endfor %}</ul>
-    <p><a class="button" href="/cv/">CV and résumé (PDF)</a></p>
-  </aside>
 </section>
 {% endblock %}
 {% block scripts %}
 <script src="{{ asset('js/hero.js') }}" defer></script>
-<script src="{{ asset('js/journey.js') }}" defer></script>
 {% endblock %}

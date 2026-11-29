@@ -15,7 +15,6 @@
       {% if p.links %}<p class="project__links">{% for l in p.links %}<a class="button" href="{{ l.url }}">{{ l.label }}</a> {% endfor %}</p>{% endif %}
     </div>
     <aside class="marginalia" aria-label="Project metadata">
-      <p class="label">Sheet metadata</p>
       <dl class="kv kv--stack">
         <div><dt>Question</dt><dd>{{ p.question }}</dd></div>
         {% if p.data %}<div><dt>Data</dt><dd>{{ p.data }}</dd></div>{% endif %}
@@ -25,16 +24,12 @@
         <div><dt>Output</dt><dd>{{ p.output|md_inline }}</dd></div>
         <div><dt>Status</dt><dd>{{ p.status }}</dd></div>
       </dl>
-      <p class="label">Legend</p>
-      <ul class="symbols symbols--labelled">
-        {% for s in p.skills %}<li><svg aria-hidden="true"><use href="#sym-{{ s }}"/></svg>{{ skills[s] }}</li>{% endfor %}
-      </ul>
     </aside>
   </div>
 
   <nav class="pager" aria-label="More projects">
     {% if prev_p %}<a href="/projects/{{ prev_p.slug }}/" rel="prev"><span class="label">Newer</span>{{ prev_p.title }}</a>{% else %}<span></span>{% endif %}
-    <a href="/projects/" class="pager__index"><span class="label">Index</span>All projects</a>
+    <a href="/projects/" class="pager__index">All projects</a>
     {% if next_p %}<a href="/projects/{{ next_p.slug }}/" rel="next"><span class="label">Older</span>{{ next_p.title }}</a>{% else %}<span></span>{% endif %}
   </nav>
 </article>

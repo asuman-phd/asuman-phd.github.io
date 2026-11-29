@@ -1,12 +1,10 @@
 {% macro authors(list) %}{% for a in list %}{% if a == pubs.me %}<strong>{{ a }}</strong>{% else %}{{ a }}{% endif %}{% if not loop.last %}{% if loop.revindex == 2 %} &amp; {% else %}, {% endif %}{% endif %}{% endfor %}{% endmacro %}
 
-{% macro pub(item, show_project=true) %}
+{# A full stop after the authors, unless the last author already ends with one ("Suman, A.") and there is no year. #}
+{% macro after_authors(item) %}{% if item.year %} ({{ item.year }}).{% elif not item.authors[-1].endswith(".") %}.{% endif %}{% endmacro %}
+
+{% macro pub(item) %}
 <li class="pub">
-  <p class="pub__cite">{{ authors(item.authors) }}{% if item.year %} ({{ item.year }}){% endif %}. <span class="pub__title">{{ item.title }}</span>. {{ item.venue|md_inline }}.</p>
-  <p class="pub__links">
-    {% if item.doi %}<a class="chip" href="https://doi.org/{{ item.doi }}">doi:{{ item.doi }}</a>{% endif %}
-    {% if item.open_access %}<span class="chip chip--oa">Open access</span>{% endif %}
-    {% if show_project and item.project %}<a class="chip chip--plain" href="/projects/{{ item.project }}/">Project sheet</a>{% endif %}
-  </p>
+  <p class="pub__cite">{{ authors(item.authors) }}{{ after_authors(item) }} {% if item.doi %}<a class="pub__title" href="https://doi.org/{{ item.doi }}">{{ item.title }}</a>{% else %}<span class="pub__title">{{ item.title }}</span>{% endif %}. {{ item.venue|md_inline }}.{% if item.open_access %} <span class="tag">Open access</span>{% endif %}</p>
 </li>
 {% endmacro %}

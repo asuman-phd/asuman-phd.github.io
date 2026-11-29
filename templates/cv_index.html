@@ -1,22 +1,18 @@
 {% extends "base.html" %}
 {% block main %}
 <header class="page-head">
-  <p class="label">Sheet 07 · CV</p>
-  <h1>CV and résumé</h1>
-  <p class="lede">Two documents from one source, so they never disagree: an academic CV for research positions, and a résumé for organisations.</p>
+  <h1>CV</h1>
 </header>
-<section class="section cv-choice">
-  <article class="door door--large">
-    <span class="label">For researchers</span>
-    <h2 class="door__title">Academic CV</h2>
-    <p>Education, research, publications, teaching, schools and awards in full.</p>
-    <p><a class="button" href="/assets/cv/Ashish_Suman_CV_Academic.pdf">Download PDF</a> <a href="/cv/academic/">Read on the web</a></p>
+<section class="section section--tight cv-choice">
+  <article class="cv-doc">
+    <h2>Academic CV</h2>
+    <p>Education, research, publications, teaching and awards. Four pages.</p>
+    <p><a class="button" href="/assets/cv/Ashish_Suman_CV_Academic.pdf">PDF</a> <a href="/cv/academic/">Read online</a></p>
   </article>
-  <article class="door door--large">
-    <span class="label">For organisations</span>
-    <h2 class="door__title">Professional résumé</h2>
-    <p>What I do, where I have done it, and the tools I use, in two pages.</p>
-    <p><a class="button" href="/assets/cv/Ashish_Suman_Resume.pdf">Download PDF</a> <a href="/cv/professional/">Read on the web</a></p>
+  <article class="cv-doc">
+    <h2>Résumé</h2>
+    <p>Experience, skills and tools. Two pages.</p>
+    <p><a class="button" href="/assets/cv/Ashish_Suman_Resume.pdf">PDF</a> <a href="/cv/professional/">Read online</a></p>
   </article>
 </section>
 {% endblock %}

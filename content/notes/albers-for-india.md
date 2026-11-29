@@ -3,7 +3,6 @@ title: The Albers projection that fits India, and the one that does not
 date: 2026-11
 status: published
 summary: ESRI:102028 is an equal-area projection, so its areas are right everywhere, but it is centred far from India and distorts every shape there. A custom Albers fixes that.
-skills: [gis, rs]
 ---
 If you measure area in India, an **equal-area** projection is the obvious choice, and the
 Albers Equal Area Conic is the classic one for a country that spreads east–west across
