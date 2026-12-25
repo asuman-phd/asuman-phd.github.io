@@ -1,6 +1,7 @@
 # The Research page. Synopsis level only until the thesis papers are published:
 # questions and data, never the design or results (see build.py, FORBIDDEN).
 
+title: "Urban expansion and greenspace across India's towns and cities"
 lede: >-
   How India's towns and cities grew between 2001 and 2021, and how much greenspace their
   residents can reach.

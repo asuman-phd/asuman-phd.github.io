@@ -1,9 +1,7 @@
 <article class="card thread-{{ p.thread }}">
   <a class="card__link" href="/projects/{{ p.slug }}/">
-    <div class="card__head">
-      <p class="card__meta"><span class="pill">{{ threads[p.thread].label }}</span><span class="card__years mono">{{ p.years }}</span></p>
-      {{ locator(p) }}
-    </div>
+    {{ thumb(p, lazy=card_lazy|default(true)) }}
+    <p class="card__kicker">{{ threads[p.thread].label }} <span class="mono">· {{ p.years }}</span></p>
     <h3 class="card__title">{{ p.title }}</h3>
     <p class="card__short">{{ p.short }}</p>
     <p class="card__role">{{ p.role }}</p>

@@ -6,6 +6,7 @@ years: 2023–2026
 sort: 2026-08
 status: Published, Journal of Environmental Management (2026), open access
 place: null
+cover: {title: "Journal of Environmental Management", detail: "Volume 414 · 2026 · Open access"}
 role: Lead author
 question: How has research on urban expansion and urban green space developed over time, and how have its themes moved from ecological foundations towards nature-based solutions?
 data: The scientific literature on urban expansion and urban green space

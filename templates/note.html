@@ -1,9 +1,9 @@
 {% extends "base.html" %}
 {% block main %}
 <article class="note">
-  <header class="page-head glow">
+  <header class="page-head">
     <div class="wrap">
-      <p class="label"><span class="mono">{{ month(n.date) }}</span>{% if n.status == "draft" %} · draft{% endif %}</p>
+      <p class="kicker"><a href="/notes/">Notes</a> · <span class="mono">{{ month(n.date) }}</span>{% if n.status == "draft" %} · draft{% endif %}</p>
       <h1>{{ n.title }}</h1>
       <p class="lede">{{ n.summary }}</p>
     </div>
@@ -11,7 +11,7 @@
   <div class="band band--flush">
     <div class="wrap">
       <div class="prose">{{ n.body|md }}</div>
-      <p class="split__next"><a class="more" href="/notes/">All notes →</a></p>
+      <p><a class="link-arrow" href="/notes/">All notes →</a></p>
     </div>
   </div>
 </article>

@@ -3,23 +3,23 @@
 {% block bodyclass %}page-home{% endblock %}
 {% block head %}<link rel="preload" href="{{ hero_cities[0].still }}" as="image">{% endblock %}
 {% block main %}
-<section class="hero glow">
+<section class="hero">
   <div class="wrap hero__grid">
     <div class="hero__text">
-      <p class="status"><span class="status__dot" aria-hidden="true"></span>{{ site.status }}</p>
+      <p class="kicker kicker--accent">{{ site.kicker }}</p>
       <h1 class="hero__title">{{ site.headline }}</h1>
       <p class="hero__intro">{{ site.intro }}</p>
-      <p class="hero__before">{{ site.before }}</p>
       <div class="actions">
-        <a class="button" href="/contact/">Get in touch</a>
-        <a class="button button--ghost" href="/assets/cv/Ashish_Suman_CV_Academic.pdf">Academic CV</a>
-        <a class="button button--ghost" href="/assets/cv/Ashish_Suman_Resume.pdf">Résumé</a>
+        <a class="btn" href="/contact/">Get in touch</a>
+        <a class="btn btn--line" href="/assets/cv/Ashish_Suman_CV_Academic.pdf">Academic CV</a>
+        <a class="btn btn--line" href="/assets/cv/Ashish_Suman_Resume.pdf">Résumé</a>
       </div>
+      <p class="avail">{{ site.status }}</p>
       {% set latest = pubs.groups[0]["items"][0] %}
-      <a class="latest" href="https://doi.org/{{ latest.doi }}">
-        <span class="latest__label">Latest journal article · {{ latest.year }}{% if latest.open_access %} · open access{% endif %}</span>
-        <span class="latest__title">{{ latest.title }}</span>
-        <span class="latest__venue">{{ latest.venue|md_inline }}</span>
+      <a class="feature" href="https://doi.org/{{ latest.doi }}">
+        <span class="kicker kicker--accent">Latest journal article · {{ latest.year }}{% if latest.open_access %} · Open access{% endif %}</span>
+        <span class="feature__title">{{ latest.title }}</span>
+        <span class="feature__venue">{{ latest.venue|md_inline }}</span>
       </a>
     </div>
 
@@ -34,7 +34,7 @@
              alt="Map of the 60 by 60 kilometre area around {{ hero_cities[0].label }}: impervious surface mapped by 2001 in grey, and land first detected as impervious from 2002 to 2021 in colours from purple to yellow, spreading outward from the older city.">
         <canvas class="hero-map__canvas" aria-hidden="true"></canvas>
         <p class="hero-map__year mono" aria-hidden="true">2021</p>
-        <p class="hero-map__city label" aria-hidden="true">{{ hero_cities[0].label }}</p>
+        <p class="hero-map__city" aria-hidden="true">{{ hero_cities[0].label }}</p>
         <div class="hero-map__scale" aria-hidden="true"><span class="hero-map__scale-bar"></span><span class="mono">10 km</span></div>
         <svg class="hero-map__inset" viewBox="{{ india.viewbox|join(' ') }}" aria-hidden="true">
           <use href="#india-lo"/>
@@ -68,9 +68,9 @@
 
 <section class="band band--flush" aria-labelledby="work-title">
   <div class="wrap">
-    <div class="section-head">
-      <h2 id="work-title">Selected work</h2>
-      <a class="more" href="/projects/">All projects →</a>
+    <div class="sec-head">
+      <h2 class="kicker" id="work-title">Selected work</h2>
+      <a class="link-arrow" href="/projects/">All projects →</a>
     </div>
     <div class="cards">
       {% for p in featured %}{% include "_card.html" %}{% endfor %}
@@ -78,44 +78,82 @@
   </div>
 </section>
 
-<section class="band band--tint" aria-label="Experience, education and publications">
+<section class="band band--warm" aria-labelledby="about-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="kicker" id="about-title">About</h2>
+      <a class="link-arrow" href="/cv/">Full CV →</a>
+    </div>
+    <div class="about">
+      <div>
+        <figure class="about__photo"><img src="/assets/img/portrait-400.jpg" width="200" height="200" alt="Portrait of Ashish Suman" loading="lazy"></figure>
+        <ul class="about__links">
+          {% for l in site.links %}<li><a href="{{ l.url }}" rel="me noopener">{{ l.label }}</a></li>{% endfor %}
+        </ul>
+      </div>
+      <div>
+        <div class="about__bio">{% for para in site.about %}<p>{{ para }}</p>{% endfor %}</div>
+        <div class="about__cols">
+          <div>
+            <h3 class="kicker">Experience</h3>
+            <ol class="dated-list">
+            {% for r in snapshot.work %}<li><span class="mono">{{ r.when }}</span><span><strong>{{ r.role }}</strong><span class="muted">{{ r.org }}</span></span></li>{% endfor %}
+            </ol>
+          </div>
+          <div>
+            <h3 class="kicker">Education</h3>
+            <ol class="dated-list">
+            {% for r in snapshot.education %}<li><span class="mono">{{ r.when }}</span><span><strong>{{ r.role }}</strong><span class="muted">{{ r.org }}</span></span></li>{% endfor %}
+            </ol>
+            <p class="tools-line"><strong>Tools:</strong> {{ site.toolbox|join(" · ") }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-label="Publications and notes">
   <div class="wrap split">
     <div>
-      <h2>Experience</h2>
-      <ol class="dated-list">
-      {% for r in snapshot.work %}<li><span class="mono">{{ r.when }}</span><span><strong>{{ r.role }}</strong><span class="muted">{{ r.org }}</span></span></li>{% endfor %}
-      </ol>
-      <h2 class="split__next">Education</h2>
-      <ol class="dated-list">
-      {% for r in snapshot.education %}<li><span class="mono">{{ r.when }}</span><span><strong>{{ r.role }}</strong><span class="muted">{{ r.org }}</span></span></li>{% endfor %}
-      </ol>
-      <p class="label split__next">Tools I use</p>
-      <ul class="chips">{% for t in site.toolbox %}<li>{{ t }}</li>{% endfor %}</ul>
-      <p class="split__next"><a class="more" href="/cv/">Full CV →</a></p>
-    </div>
-    <div>
-      <div class="section-head">
-        <h2>Publications</h2>
-        <a class="more" href="/publications/">All publications →</a>
+      <div class="sec-head">
+        <h2 class="kicker">Publications</h2>
+        <a class="link-arrow" href="/publications/">All publications →</a>
       </div>
       <ol class="pubs">
       {% for g in pubs.groups if g.key in ("articles", "chapters") %}{% for item in g["items"] %}{{ pub(item) }}{% endfor %}{% endfor %}
       </ol>
     </div>
+    {% if notes %}
+    <div>
+      <div class="sec-head">
+        <h2 class="kicker">Notes</h2>
+        <a class="link-arrow" href="/notes/">All notes →</a>
+      </div>
+      <ol class="note-list">
+      {% for n in notes[:3] %}
+        <li>
+          <p class="mono">{{ month(n.date) }}</p>
+          <h3><a href="/notes/{{ n.slug }}/">{{ n.title }}</a></h3>
+          <p>{{ n.summary }}</p>
+        </li>
+      {% endfor %}
+      </ol>
+    </div>
+    {% endif %}
   </div>
 </section>
 
-<section class="band" aria-labelledby="cta-title">
-  <div class="wrap">
-    <div class="cta">
-      <div>
-        <h2 id="cta-title">Get in touch</h2>
-        <p>{{ site.contact.cta }}</p>
-      </div>
-      <div class="actions">
-        <a class="button" href="/contact/?topic=research">Research collaboration</a>
-        <a class="button button--ghost" href="/contact/?topic=projects">Project with an organisation</a>
-      </div>
+<section class="band band--warm" aria-labelledby="cta-title">
+  <div class="wrap cta">
+    <div>
+      <h2 id="cta-title">Get in touch</h2>
+      <p>{{ site.contact.cta }}</p>
+      <p class="cta__direct">Or write to <a href="{{ mailto }}">{{ email_html }}</a>.</p>
+    </div>
+    <div class="actions">
+      <a class="btn" href="/contact/?topic=research">Research collaboration</a>
+      <a class="btn btn--line" href="/contact/?topic=projects">Project with an organisation</a>
     </div>
   </div>
 </section>

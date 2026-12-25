@@ -1,14 +1,15 @@
 {% extends "base.html" %}
 {% from "_pubs.html" import pub with context %}
 {% block main %}
-<header class="page-head glow">
+<header class="page-head">
   <div class="wrap">
-    <h1>Publications</h1>
-    <p class="lede">Journal articles, book chapters, work in preparation and reports.</p>
+    <p class="kicker">Publications</p>
+    <h1>Articles, chapters and reports</h1>
+    <p class="lede">Peer-reviewed work, book chapters, work in preparation and reports.</p>
   </div>
 </header>
 <section class="band band--flush">
-  <div class="wrap split split--wide">
+  <div class="wrap split">
     <div>
       {% for g in groups %}
       <h2 class="group-title">{{ g.label }} <span class="count">· {{ g["items"]|length }}</span></h2>
@@ -16,14 +17,14 @@
       {% endfor %}
     </div>
     <aside class="panel">
-      <p class="label">Profiles</p>
-      <p>Citations and the full record are kept up to date on Google Scholar and ORCID.</p>
+      <p class="kicker">Profiles</p>
+      <p class="muted">Citations and the full record are kept up to date on Google Scholar and ORCID.</p>
       <div class="actions">
-        <a class="button button--ghost button--small" href="{{ site.links[0].url }}" rel="noopener">Google Scholar</a>
-        <a class="button button--ghost button--small" href="{{ site.links[1].url }}" rel="noopener">ORCID</a>
+        <a class="btn btn--line btn--small" href="{{ site.links[0].url }}" rel="noopener">Google Scholar</a>
+        <a class="btn btn--line btn--small" href="{{ site.links[1].url }}" rel="noopener">ORCID</a>
       </div>
-      <p class="label split__next">Collaborate</p>
-      <p>For a research collaboration, <a href="/contact/?topic=research">write to me here</a>.</p>
+      <p class="kicker panel__next">Collaborate</p>
+      <p class="muted">For a research collaboration, <a href="/contact/?topic=research">write to me here</a>.</p>
     </aside>
   </div>
 </section>

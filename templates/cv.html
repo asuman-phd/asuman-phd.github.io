@@ -15,7 +15,7 @@
       {{ site.location }}
     </p>
   </header>
-  <p class="screen-only cv__download"><a class="button" href="/assets/cv/{{ 'Ashish_Suman_CV_Academic.pdf' if audience == 'academic' else 'Ashish_Suman_Resume.pdf' }}">Download PDF</a> <a href="/cv/{{ 'professional' if audience == 'academic' else 'academic' }}/">{{ 'Professional résumé' if audience == 'academic' else 'Academic CV' }} instead</a></p>
+  <p class="screen-only cv__download"><a class="btn" href="/assets/cv/{{ 'Ashish_Suman_CV_Academic.pdf' if audience == 'academic' else 'Ashish_Suman_Resume.pdf' }}">Download PDF</a> <a href="/cv/{{ 'professional' if audience == 'academic' else 'academic' }}/">{{ 'Professional résumé' if audience == 'academic' else 'Academic CV' }} instead</a></p>
 
   <section class="cv__section">
     <p class="cv__summary">{{ cv.summary[audience] }}</p>

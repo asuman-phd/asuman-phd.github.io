@@ -6,6 +6,9 @@ years: 2024–now
 sort: 2026-10
 status: Thesis chapter and manuscripts in preparation; change since 2001 in progress
 place: india
+image: img/thumbs/greenspace-india.webp
+image_alt: "Bengaluru, a 60 by 37.5 kilometre window of land cover in 2021: tree cover, shrubs and grass in greens, built-up land in grey, lakes in blue and farmland in near-black."
+image_credit: "Bengaluru: land cover in 2021. ESA WorldCover 2021 (© ESA WorldCover project; contains modified Copernicus Sentinel data), CC BY 4.0."
 role: Designed and ran the analysis (PhD, JNU; supervisor Prof. P. K. Joshi)
 question: How much greenspace do the residents of India's towns and cities have within reach, how unevenly is it shared, and how do the seasons and two decades of urbanisation change it?
 data: Satellite land cover; population data checked against the Census of India

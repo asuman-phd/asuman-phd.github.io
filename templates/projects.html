@@ -1,14 +1,15 @@
 {% extends "base.html" %}
 {% block main %}
-<header class="page-head glow">
+<header class="page-head">
   <div class="wrap">
-    <h1>Projects</h1>
-    <p class="lede">Selected work from my PhD, government and survey analytics. Earlier work is listed in the <a href="/cv/academic/">academic CV</a>.</p>
+    <p class="kicker">Projects</p>
+    <h1>Selected work</h1>
+    <p class="lede">From my PhD, government and survey analytics. Earlier work is listed in the <a href="/cv/academic/">academic CV</a>.</p>
   </div>
 </header>
 <section class="band band--flush" aria-label="Projects">
   <div class="wrap cards">
-    {% for p in projects %}{% include "_card.html" %}{% endfor %}
+    {% for p in projects %}{% set card_lazy = loop.index > 3 %}{% include "_card.html" %}{% endfor %}
   </div>
 </section>
 {% endblock %}

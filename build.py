@@ -43,7 +43,7 @@ ASSETS = "/assets"  # static/ is published here
 # ---------------------------------------------------------------------------
 # India Albers Equal Area Conic, ellipsoidal (Snyder 1987, eqs. 3-12, 14-1 to 14-4).
 # The same CRS as the thesis: +proj=aea +lat_1=12.5 +lat_2=32.5 +lat_0=22 +lon_0=80 +datum=WGS84
-# Used to place pins and locator dots on the outlines made by tools/make_india.py.
+# Used to place the opening map's inset dots and the project maps on the outlines made by tools/make_india.py.
 # ---------------------------------------------------------------------------
 _A = 6378137.0
 _F = 1 / 298.257223563
@@ -81,8 +81,23 @@ FRONT = re.compile(r"^---\r?\n(.*?)\r?\n---\r?\n(.*)$", re.S)
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
 
+# Typographic apostrophes in plain-text content (India’s, residents’). Markdown bodies get them
+# from smarty, which also leaves code alone, so bodies are not touched here.
+APOS = re.compile(r"(?<=[A-Za-z0-9])'(?=[A-Za-z])|(?<=s)'(?=[\s,.;:!?)]|$)")
+
+
+def curly(v):
+    if isinstance(v, str):
+        return APOS.sub("’", v)
+    if isinstance(v, list):
+        return [curly(x) for x in v]
+    if isinstance(v, dict):
+        return {k: curly(x) for k, x in v.items()}
+    return v
+
+
 def load_yaml(name: str):
-    return yaml.safe_load((CONTENT / name).read_text(encoding="utf-8"))
+    return curly(yaml.safe_load((CONTENT / name).read_text(encoding="utf-8")))
 
 
 def load_md_dir(folder: Path) -> list[dict]:
@@ -91,7 +106,7 @@ def load_md_dir(folder: Path) -> list[dict]:
         m = FRONT.match(p.read_text(encoding="utf-8"))
         if not m:
             sys.exit(f"{p}: missing front matter (--- ... ---)")
-        meta = yaml.safe_load(m.group(1)) or {}
+        meta = curly(yaml.safe_load(m.group(1)) or {})
         meta["slug"] = p.stem
         meta["body"] = m.group(2)
         items.append(meta)
@@ -173,6 +188,17 @@ class Site:
             for st in p.get("states") or []:
                 if st not in self.india["states"]:
                     sys.exit(f"project {p['slug']}: unknown state {st}")
+            if p.get("image"):
+                if not (STATIC / p["image"]).exists():
+                    sys.exit(f"project {p['slug']}: image {p['image']} not found under static/")
+                for key in ("image_alt", "image_credit"):
+                    if not p.get(key):
+                        sys.exit(f"project {p['slug']}: an image needs '{key}'")
+            elif p.get("cover"):
+                if not (p["cover"].get("title") and p["cover"].get("detail")):
+                    sys.exit(f"project {p['slug']}: a cover needs 'title' and 'detail'")
+            elif not p.get("place"):
+                sys.exit(f"project {p['slug']}: needs an image, a cover or a place for its map")
         for slug in self.site["featured"]:
             if slug not in self.by_slug:
                 sys.exit(f"featured project {slug} does not exist")
@@ -211,33 +237,42 @@ class Site:
         ox, oy = self.india["proj"]["origin_m"]
         return round((x - ox) / 1000, 1), round((oy - y) / 1000, 1)
 
-    def locator(self, item, size: str = "sm") -> Markup:
-        """Small India map with the item's place: a dot, highlighted states, or all of India."""
-        place = item.get("place")
-        if place is None:
-            return Markup("")
-        vb = " ".join(f"{v:g}" for v in self.india["viewbox"])
-        parts = [f'<svg class="locator locator--{size}" viewBox="{vb}" role="img" '
-                 f'aria-label="Locator map: {html.escape(self.place_label(place))}">'
-                 f'<use href="#india-lo" class="locator__land"/>']
+    def thumb(self, p, lazy: bool = True) -> Markup:
+        """A project's picture, 16:10: a map image from a public product, a journal-cover tile for
+        a paper, or else a map of India with the project's states and place. Pictures on the first
+        screen are loaded at once (lazy=False); those further down only when scrolled to."""
+        if p.get("image"):
+            return Markup(f'<span class="thumb"><img src="{ASSETS}/{p["image"]}" width="800" height="500" '
+                          f'alt="{html.escape(p["image_alt"])}" loading="{"lazy" if lazy else "eager"}" decoding="async"></span>')
+        if p.get("cover"):
+            c = p["cover"]
+            return Markup(f'<span class="thumb thumb--cover" aria-hidden="true"><span class="thumb__cover">'
+                          f'<span class="thumb__journal">{html.escape(c["title"])}</span>'
+                          f'<span class="thumb__detail">{html.escape(c["detail"])}</span></span></span>')
+        place, states = p.get("place"), p.get("states") or []
+        vx, vy, vw, vh = self.india["viewbox"]
+        h = vh * 1.14
+        w = h * 1.6
+        x0, y0 = vx - (w - vw) / 2, vy - (h - vh) / 2
+        if states:
+            label = "Map of India highlighting " + ", ".join(states)
+        elif place == "india":
+            label = "Map of India"
+        else:
+            label = f"Map of India marking {place.get('label', '')}"
+        parts = [f'<span class="thumb thumb--map"><svg viewBox="{x0:.0f} {y0:.0f} {w:.0f} {h:.0f}" role="img" '
+                 f'aria-label="{html.escape(label)}"><use href="#india-lo" class="thumb__land"/>']
         if place == "india":
-            parts.append('<use href="#india-lo" class="locator__all"/>')
-        for st in item.get("states") or []:
-            parts.append(f'<path class="locator__state" d="{self.india["states_lo"][st]}"/>')
+            parts.append('<use href="#india-lo" class="thumb__all"/>')
+        for st in states:
+            parts.append(f'<path class="thumb__state" d="{self.india["states_lo"][st]}"/>')
         if isinstance(place, dict):
             x, y = self.xy(place["lat"], place["lon"])
-            parts.append(f'<circle class="locator__halo" cx="{x}" cy="{y}" r="150"/>'
-                         f'<circle class="locator__dot" cx="{x}" cy="{y}" r="70"/>')
-        parts.append("</svg>")
+            if not states:
+                parts.append(f'<circle class="thumb__halo" cx="{x}" cy="{y}" r="120"/>')
+            parts.append(f'<circle class="thumb__dot" cx="{x}" cy="{y}" r="48"/>')
+        parts.append("</svg></span>")
         return Markup("".join(parts))
-
-    @staticmethod
-    def place_label(place) -> str:
-        if place == "india":
-            return "all of India"
-        if isinstance(place, dict):
-            return place.get("label", "")
-        return ""
 
 
 # ---------------------------------------------------------------------------
@@ -280,7 +315,7 @@ def build(drafts: bool = False) -> Site:
     common = dict(
         site=S.site, cv=S.cv, pubs=S.pubs, research=S.research,
         projects=S.projects, by_slug=S.by_slug, notes=S.notes, nav=nav, india=S.india,
-        threads=S.site["threads"], locator=S.locator, xy=S.xy, span=span, month=month, asset=asset_url,
+        threads=S.site["threads"], thumb=S.thumb, xy=S.xy, span=span, month=month, asset=asset_url,
         email_html=Markup(obfuscate(S.site["email"])),
         mailto=Markup(obfuscate("mailto:" + S.site["email"])),
         home_coords=coords_label(lat, lon), coords_label=coords_label,
@@ -372,8 +407,10 @@ def find_browser() -> str | None:
     return None
 
 
-CV_SOURCES = ["content/site.yml", "content/cv.yml", "content/publications.yml",
-              "templates/cv.html", "static/css/atlas.css"]
+# Everything the printed CVs are made from: content, their template and macros, the stylesheet, and
+# this file (which shapes the content, e.g. typographic apostrophes).
+CV_SOURCES = ["content/site.yml", "content/cv.yml", "content/publications.yml", "templates/cv.html",
+              "templates/_pubs.html", "static/css/atlas.css", "build.py"]
 
 
 def cv_source_hash() -> str:
@@ -462,7 +499,7 @@ def check() -> int:
             fails.append(f"{rel}: missing <title> or meta description")
         if sc.imgs_no_alt:
             fails.append(f"{rel}: {sc.imgs_no_alt} image(s) without alt text")
-        if ("locator" in text or "journey" in text) and CREDIT not in text:
+        if 'href="#india-lo"' in text and CREDIT not in text:
             fails.append(f"{rel}: map without the boundary credit line")
         visible = re.sub(r"<script.*?</script>|<style.*?</style>", "", text, flags=re.S)
         for rx, what in FORBIDDEN:

@@ -63,9 +63,10 @@ Topics are listed in `content/site.yml` (`contact: topics`); links such as
 | `static/maps/india.json` (outline and states, India Albers, km) | `tools/make_india.py`, from the PhD project's Survey of India-derived layers | phd2 environment |
 | `static/maps/hero/*.png` (GISA year codes) and `*_2021.webp` | `tools/make_hero.py`, Earth Engine project `ashish-phd` | phd2 environment |
 | Portraits, favicons (`favicon.ico` is copied to the site root), `og.jpg` | `tools/make_icons.py`, from `../docs/Ashish-Face.jpg` (the source photo stays outside this repository; metadata is stripped) | phd2 environment |
+| Project thumbnails `static/img/thumbs/*.webp` (GISA-new and ESA WorldCover 2021 around Bengaluru) and the share card `og.jpg` | `tools/make_visuals.py thumbs` (Earth Engine) and `og` (local; uses the published portrait, since the original photo is no longer kept) | phd2 environment |
 
-The opening map uses only the public GISA-new product (Ren et al. 2025, CC BY 4.0), never thesis
-results. Every page with a map carries the credit line "Boundaries derived from Survey of India 2011
+The opening map and the urban thumbnail use only the public GISA-new product (Ren et al. 2025,
+CC BY 4.0), and the greenspace thumbnail ESA WorldCover 2021 (CC BY 4.0), never thesis results. Every page with a map carries the credit line "Boundaries derived from Survey of India 2011
 village-level boundaries." No third-party basemap is used anywhere, so no outside source draws
 India's boundary on this site.
 
@@ -88,15 +89,17 @@ India's boundary on this site.
 
 ## Design
 
-- **Open, full-width layout:** content up to 1,400 px wide in full-width bands (a soft glow
-  behind page headings, a tinted band for experience and publications), no boxed frame.
-- **One working map:** the opening map of GISA-new year codes, with small locator maps on
-  project cards. A thin progress line under the header fills as you read.
+- **Editorial:** white and warm-grey bands, one accent colour (deep teal-green), small-capital
+  section labels over hairline rules, flat cards that lead with a picture, a dark footer. No
+  boxed frame, no shadows or gradients.
+- **Pictures are maps:** every project card shows a map: GISA-new or ESA WorldCover for the
+  PhD projects, a map of India with the project's states for the others, a journal-cover tile
+  for a paper. The opening map is set as a figure, with the cities as text tabs.
 - **Few pages, little text:** Research, Projects, Publications, Notes, CV and Contact. The CVs
   carry the full record; the site carries the shortest true account of it.
-- **Colour:** teal for the brand and a warm coral as the second colour; topic colours follow
-  map convention (red built-up, green vegetation, blue environment, ochre practice). Both
-  themes pass WCAG AA contrast for text.
-- **Type:** Source Serif 4 for headings, IBM Plex Sans for text, IBM Plex Mono for dates and
-  data. Fonts are self-hosted (SIL Open Font Licence); no tracking or cookies.
+- **Colour:** topic colours follow map convention (red built-up, green vegetation, blue
+  environment, ochre practice). Both themes pass WCAG AA contrast for text (worst pair 5.2:1).
+- **Type:** Source Serif 4 for headings, IBM Plex Sans for text, IBM Plex Mono for years and
+  data; typographic apostrophes are set by `build.py`. Fonts are self-hosted (SIL Open Font
+  Licence); no tracking or cookies.
 - Works without JavaScript; respects reduced motion; light and dark themes.

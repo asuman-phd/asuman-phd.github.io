@@ -17,20 +17,28 @@ description: >-
   University, New Delhi, measuring urban expansion and greenspace for every urban place
   in India from satellite and census data.
 
-# Home page
+# Home page: the opening
+kicker: "Urban expansion · Greenspace · Geospatial data science"
 headline: "I study how India's towns and cities grow."
 intro: >-
   I'm a PhD scholar in environmental sciences at Jawaharlal Nehru University, New Delhi,
   working with Prof. P. K. Joshi. My thesis measures how every urban place in India grew
   between 2001 and 2021, and how much greenspace its residents can reach, from satellite
   and census data.
-before: >-
-  Before the PhD I taught statistics and research methods at the University of Delhi, wrote
-  policy briefs at MyGov in the Government of India, and led a survey-analytics team working
-  across eight states.
 status: "Open to postdoctoral, research and geospatial data-science roles from 2027"
 
-# "Tools I use" on the home page (each one is in cv.yml's tools)
+# Home page: About (beside the portrait, above the experience and education lists)
+about:
+  - >-
+    I work across remote sensing, urban geography and public policy. I use Google Earth
+    Engine, Python and R on national-scale satellite and census data, and I build analyses
+    that can be re-run end to end, from the raw data to every reported number.
+  - >-
+    Before the PhD I taught statistics and research methods at the University of Delhi, wrote
+    policy briefs at MyGov in the Government of India, and led a survey-analytics team working
+    across eight states.
+
+# "Tools" under About (each one is in cv.yml's tools)
 toolbox: [Google Earth Engine, Python, R, QGIS, ArcGIS Pro, Power BI, Looker Studio, Git]
 
 # The contact page. form_key: a Web3Forms access key (README, "Contact form").
